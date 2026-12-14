@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第 39 课：DPO｜第一性原理大模型课程</title>
-<meta name="description" content="DPO。DPO 即「直接偏好优化」——第 38 课我们为 PPO（近端策略优化）付了「四模型驻留 + 训练不稳定 + 调参难」的代价。这一课换一个问法：如果 RLHF（基于人类反馈的强化学习）的目标函数本来就有闭式解，为什么还要用强化学习一步步去逼近它？DPO 并不去解出最优策略（里面的配分函数…">
-<meta name="keywords" content="DPO,大模型课程,LLM 教程,算法工程师,推荐算法转大模型">
+<title>第 39 课：机制可解释性｜第一性原理大模型课程</title>
+<meta name="description" content="机制可解释性。前几课都在改模型的外部行为；这一课往里看：模型内部到底在表示什么？单个神经元对多个无关概念都亮，说明「一个神经元 = 一个概念」这个假设不成立。稀疏自编码器（sparse autoencoder，SAE）把激活拆成远多于维度的稀疏特征，让「概念」第一次变得可命名、可引导。我们沿着「神…">
+<meta name="keywords" content="机制可解释性,大模型课程,LLM 教程,算法工程师,推荐算法转大模型">
 <meta name="author" content="zhuangzhaoyeye">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://zhuangzhaoyeye.github.io/llm-course/lesson-39.html">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="第一性原理大模型课程">
-<meta property="og:title" content="第 39 课：DPO｜第一性原理大模型课程">
-<meta property="og:description" content="DPO。DPO 即「直接偏好优化」——第 38 课我们为 PPO（近端策略优化）付了「四模型驻留 + 训练不稳定 + 调参难」的代价。这一课换一个问法：如果 RLHF（基于人类反馈的强化学习）的目标函数本来就有闭式解，为什么还要用强化学习一步步去逼近它？DPO 并不去解出最优策略（里面的配分函数…">
+<meta property="og:title" content="第 39 课：机制可解释性｜第一性原理大模型课程">
+<meta property="og:description" content="机制可解释性。前几课都在改模型的外部行为；这一课往里看：模型内部到底在表示什么？单个神经元对多个无关概念都亮，说明「一个神经元 = 一个概念」这个假设不成立。稀疏自编码器（sparse autoencoder，SAE）把激活拆成远多于维度的稀疏特征，让「概念」第一次变得可命名、可引导。我们沿着「神…">
 <meta property="og:url" content="https://zhuangzhaoyeye.github.io/llm-course/lesson-39.html">
 <meta property="og:image" content="https://zhuangzhaoyeye.github.io/llm-course/og.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="第 39 课：DPO｜第一性原理大模型课程">
-<meta name="twitter:description" content="DPO。DPO 即「直接偏好优化」——第 38 课我们为 PPO（近端策略优化）付了「四模型驻留 + 训练不稳定 + 调参难」的代价。这一课换一个问法：如果 RLHF（基于人类反馈的强化学习）的目标函数本来就有闭式解，为什么还要用强化学习一步步去逼近它？DPO 并不去解出最优策略（里面的配分函数…">
+<meta name="twitter:title" content="第 39 课：机制可解释性｜第一性原理大模型课程">
+<meta name="twitter:description" content="机制可解释性。前几课都在改模型的外部行为；这一课往里看：模型内部到底在表示什么？单个神经元对多个无关概念都亮，说明「一个神经元 = 一个概念」这个假设不成立。稀疏自编码器（sparse autoencoder，SAE）把激活拆成远多于维度的稀疏特征，让「概念」第一次变得可命名、可引导。我们沿着「神…">
 <meta name="twitter:image" content="https://zhuangzhaoyeye.github.io/llm-course/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"第 39 课：DPO","description":"DPO。DPO 即「直接偏好优化」——第 38 课我们为 PPO（近端策略优化）付了「四模型驻留 + 训练不稳定 + 调参难」的代价。这一课换一个问法：如果 RLHF（基于人类反馈的强化学习）的目标函数本来就有闭式解，为什么还要用强化学习一步步去逼近它？DPO 并不去解出最优策略（里面的配分函数…","inLanguage":"zh-CN","url":"https://zhuangzhaoyeye.github.io/llm-course/lesson-39.html","position":39,"isAccessibleForFree":true,"provider":{"@type":"Person","name":"zhuangzhaoyeye","url":"https://github.com/zhuangzhaoyeye"},"isPartOf":{"@type":"Course","name":"第一性原理大模型课程","url":"https://zhuangzhaoyeye.github.io/llm-course/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"第 39 课：机制可解释性","description":"机制可解释性。前几课都在改模型的外部行为；这一课往里看：模型内部到底在表示什么？单个神经元对多个无关概念都亮，说明「一个神经元 = 一个概念」这个假设不成立。稀疏自编码器（sparse autoencoder，SAE）把激活拆成远多于维度的稀疏特征，让「概念」第一次变得可命名、可引导。我们沿着「神…","inLanguage":"zh-CN","url":"https://zhuangzhaoyeye.github.io/llm-course/lesson-39.html","position":39,"isAccessibleForFree":true,"provider":{"@type":"Person","name":"zhuangzhaoyeye","url":"https://github.com/zhuangzhaoyeye"},"isPartOf":{"@type":"Course","name":"第一性原理大模型课程","url":"https://zhuangzhaoyeye.github.io/llm-course/"}}</script>
 <link rel="stylesheet" href="site.33b0e8da.css">
 <noscript><style>.card-a{display:block!important}.tab-bar,.llm-section,.qna-section{display:none!important}</style></noscript>
 </head>
@@ -233,6 +233,26 @@
         <span class="nav-num">1</span>
         <span class="nav-title">第 35 课：决策模型</span>
       </a>
+      <a class="nav-item" href="lesson-36.html" data-lesson="36">
+        <span class="nav-num">2</span>
+        <span class="nav-title">第 36 课：扩散语言模型</span>
+      </a>
+      <a class="nav-item" href="lesson-37.html" data-lesson="37">
+        <span class="nav-num">3</span>
+        <span class="nav-title">第 37 课：状态空间模型</span>
+      </a>
+      <a class="nav-item" href="lesson-38.html" data-lesson="38">
+        <span class="nav-num">4</span>
+        <span class="nav-title">第 38 课：模型合并</span>
+      </a>
+      <a class="nav-item active" href="lesson-39.html" data-lesson="39">
+        <span class="nav-num">5</span>
+        <span class="nav-title">第 39 课：机制可解释性</span>
+      </a>
+      <a class="nav-item" href="lesson-40.html" data-lesson="40">
+        <span class="nav-num">6</span>
+        <span class="nav-title">第 40 课：前沿判读</span>
+      </a>
     </div>
   </div>
   <div class="nav-group">
@@ -241,37 +261,37 @@
       第七部分 · 后训练范式
     </div>
     <div class="nav-group-items">
-      <a class="nav-item" href="lesson-36.html" data-lesson="36">
-        <span class="nav-num">1</span>
-        <span class="nav-title">第 36 课：后训练范式地图</span>
-      </a>
-      <a class="nav-item" href="lesson-37.html" data-lesson="37">
-        <span class="nav-num">2</span>
-        <span class="nav-title">第 37 课：奖励模型</span>
-      </a>
-      <a class="nav-item" href="lesson-38.html" data-lesson="38">
-        <span class="nav-num">3</span>
-        <span class="nav-title">第 38 课：RLHF 与 PPO</span>
-      </a>
-      <a class="nav-item active" href="lesson-39.html" data-lesson="39">
-        <span class="nav-num">4</span>
-        <span class="nav-title">第 39 课：DPO</span>
-      </a>
-      <a class="nav-item" href="lesson-40.html" data-lesson="40">
-        <span class="nav-num">5</span>
-        <span class="nav-title">第 40 课：DPO 变体族</span>
-      </a>
       <a class="nav-item" href="lesson-41.html" data-lesson="41">
-        <span class="nav-num">6</span>
-        <span class="nav-title">第 41 课：在线与无参考优化</span>
+        <span class="nav-num">1</span>
+        <span class="nav-title">第 41 课：后训练范式地图</span>
       </a>
       <a class="nav-item" href="lesson-42.html" data-lesson="42">
-        <span class="nav-num">7</span>
-        <span class="nav-title">第 42 课：推理强化</span>
+        <span class="nav-num">2</span>
+        <span class="nav-title">第 42 课：奖励模型</span>
       </a>
       <a class="nav-item" href="lesson-43.html" data-lesson="43">
+        <span class="nav-num">3</span>
+        <span class="nav-title">第 43 课：RLHF 与 PPO</span>
+      </a>
+      <a class="nav-item" href="lesson-44.html" data-lesson="44">
+        <span class="nav-num">4</span>
+        <span class="nav-title">第 44 课：DPO</span>
+      </a>
+      <a class="nav-item" href="lesson-45.html" data-lesson="45">
+        <span class="nav-num">5</span>
+        <span class="nav-title">第 45 课：DPO 变体族</span>
+      </a>
+      <a class="nav-item" href="lesson-46.html" data-lesson="46">
+        <span class="nav-num">6</span>
+        <span class="nav-title">第 46 课：在线与无参考优化</span>
+      </a>
+      <a class="nav-item" href="lesson-47.html" data-lesson="47">
+        <span class="nav-num">7</span>
+        <span class="nav-title">第 47 课：推理强化</span>
+      </a>
+      <a class="nav-item" href="lesson-48.html" data-lesson="48">
         <span class="nav-num">8</span>
-        <span class="nav-title">第 43 课：前沿收口与选型判据</span>
+        <span class="nav-title">第 48 课：前沿收口与选型判据</span>
       </a>
     </div>
   </div>
@@ -281,25 +301,25 @@
       第八部分 · Agent 工程范式
     </div>
     <div class="nav-group-items">
-      <a class="nav-item" href="lesson-44.html" data-lesson="44">
+      <a class="nav-item" href="lesson-49.html" data-lesson="49">
         <span class="nav-num">1</span>
-        <span class="nav-title">第 44 课：Harness 运行时</span>
+        <span class="nav-title">第 49 课：Harness 运行时</span>
       </a>
-      <a class="nav-item" href="lesson-45.html" data-lesson="45">
+      <a class="nav-item" href="lesson-50.html" data-lesson="50">
         <span class="nav-num">2</span>
-        <span class="nav-title">第 45 课：Rule 规则</span>
+        <span class="nav-title">第 50 课：Rule 规则</span>
       </a>
-      <a class="nav-item" href="lesson-46.html" data-lesson="46">
+      <a class="nav-item" href="lesson-51.html" data-lesson="51">
         <span class="nav-num">3</span>
-        <span class="nav-title">第 46 课：Skill 技能</span>
+        <span class="nav-title">第 51 课：Skill 技能</span>
       </a>
-      <a class="nav-item" href="lesson-47.html" data-lesson="47">
+      <a class="nav-item" href="lesson-52.html" data-lesson="52">
         <span class="nav-num">4</span>
-        <span class="nav-title">第 47 课：标准生态</span>
+        <span class="nav-title">第 52 课：标准生态</span>
       </a>
-      <a class="nav-item" href="lesson-48.html" data-lesson="48">
+      <a class="nav-item" href="lesson-53.html" data-lesson="53">
         <span class="nav-num">5</span>
-        <span class="nav-title">第 48 课：四种设计哲学与选型</span>
+        <span class="nav-title">第 53 课：四种设计哲学与选型</span>
       </a>
     </div>
   </div>
@@ -309,29 +329,29 @@
       第九部分 · 多模态与长上下文
     </div>
     <div class="nav-group-items">
-      <a class="nav-item" href="lesson-49.html" data-lesson="49">
-        <span class="nav-num">1</span>
-        <span class="nav-title">第 49 课：多模态为什么难</span>
-      </a>
-      <a class="nav-item" href="lesson-50.html" data-lesson="50">
-        <span class="nav-num">2</span>
-        <span class="nav-title">第 50 课：图怎么变成 token</span>
-      </a>
-      <a class="nav-item" href="lesson-51.html" data-lesson="51">
-        <span class="nav-num">3</span>
-        <span class="nav-title">第 51 课：VLM 怎么组装</span>
-      </a>
-      <a class="nav-item" href="lesson-52.html" data-lesson="52">
-        <span class="nav-num">4</span>
-        <span class="nav-title">第 52 课：长上下文为什么难</span>
-      </a>
-      <a class="nav-item" href="lesson-53.html" data-lesson="53">
-        <span class="nav-num">5</span>
-        <span class="nav-title">第 53 课：长上下文怎么跑得动</span>
-      </a>
       <a class="nav-item" href="lesson-54.html" data-lesson="54">
+        <span class="nav-num">1</span>
+        <span class="nav-title">第 54 课：多模态为什么难</span>
+      </a>
+      <a class="nav-item" href="lesson-55.html" data-lesson="55">
+        <span class="nav-num">2</span>
+        <span class="nav-title">第 55 课：图怎么变成 token</span>
+      </a>
+      <a class="nav-item" href="lesson-56.html" data-lesson="56">
+        <span class="nav-num">3</span>
+        <span class="nav-title">第 56 课：VLM 怎么组装</span>
+      </a>
+      <a class="nav-item" href="lesson-57.html" data-lesson="57">
+        <span class="nav-num">4</span>
+        <span class="nav-title">第 57 课：长上下文为什么难</span>
+      </a>
+      <a class="nav-item" href="lesson-58.html" data-lesson="58">
+        <span class="nav-num">5</span>
+        <span class="nav-title">第 58 课：长上下文怎么跑得动</span>
+      </a>
+      <a class="nav-item" href="lesson-59.html" data-lesson="59">
         <span class="nav-num">6</span>
-        <span class="nav-title">第 54 课：怎么组合与选型</span>
+        <span class="nav-title">第 59 课：怎么组合与选型</span>
       </a>
     </div>
   </div>
@@ -341,29 +361,29 @@
       第十部分 · 生产系统与产品化
     </div>
     <div class="nav-group-items">
-      <a class="nav-item" href="lesson-55.html" data-lesson="55">
-        <span class="nav-num">1</span>
-        <span class="nav-title">第 55 课：服务层与容量估算</span>
-      </a>
-      <a class="nav-item" href="lesson-56.html" data-lesson="56">
-        <span class="nav-num">2</span>
-        <span class="nav-title">第 56 课：三层缓存</span>
-      </a>
-      <a class="nav-item" href="lesson-57.html" data-lesson="57">
-        <span class="nav-num">3</span>
-        <span class="nav-title">第 57 课：路由与网关</span>
-      </a>
-      <a class="nav-item" href="lesson-58.html" data-lesson="58">
-        <span class="nav-num">4</span>
-        <span class="nav-title">第 58 课：两道闸</span>
-      </a>
-      <a class="nav-item" href="lesson-59.html" data-lesson="59">
-        <span class="nav-num">5</span>
-        <span class="nav-title">第 59 课：可观测与在线评测</span>
-      </a>
       <a class="nav-item" href="lesson-60.html" data-lesson="60">
+        <span class="nav-num">1</span>
+        <span class="nav-title">第 60 课：服务层与容量估算</span>
+      </a>
+      <a class="nav-item" href="lesson-61.html" data-lesson="61">
+        <span class="nav-num">2</span>
+        <span class="nav-title">第 61 课：三层缓存</span>
+      </a>
+      <a class="nav-item" href="lesson-62.html" data-lesson="62">
+        <span class="nav-num">3</span>
+        <span class="nav-title">第 62 课：路由与网关</span>
+      </a>
+      <a class="nav-item" href="lesson-63.html" data-lesson="63">
+        <span class="nav-num">4</span>
+        <span class="nav-title">第 63 课：两道闸</span>
+      </a>
+      <a class="nav-item" href="lesson-64.html" data-lesson="64">
+        <span class="nav-num">5</span>
+        <span class="nav-title">第 64 课：可观测与在线评测</span>
+      </a>
+      <a class="nav-item" href="lesson-65.html" data-lesson="65">
         <span class="nav-num">6</span>
-        <span class="nav-title">第 60 课：成本与单位经济学</span>
+        <span class="nav-title">第 65 课：成本与单位经济学</span>
       </a>
     </div>
   </div>
@@ -411,7 +431,7 @@
   <div class="header-left">
     <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="收起/展开侧边栏">☰</button>
     <span class="lesson-badge" id="headerBadge">第 39 课</span>
-    <h1 id="headerTitle">DPO</h1>
+    <h1 id="headerTitle">机制可解释性</h1>
   </div>
   <div class="header-right">
     <span class="progress-text" id="progressText">0 / 6 卡片已完成</span>
@@ -425,187 +445,218 @@
 
 
   <div class="lesson-intro">
-    <h2>第 39 课：DPO</h2>
-    <p class="subtitle">DPO 即「直接偏好优化」——第 38 课我们为 PPO（近端策略优化）付了「四模型驻留 + 训练不稳定 + 调参难」的代价。这一课换一个问法：如果 RLHF（基于人类反馈的强化学习）的目标函数本来就有闭式解，为什么还要用强化学习一步步去逼近它？DPO 并不去解出最优策略（里面的配分函数 Z(x) 算不出来），而是做一次变量替换：用策略自己的概率比表示隐式奖励、让 Z(x) 在作差时消掉，把「训奖励模型 + 在线 RL」换成一条仍需梯度下降、但可以直接在偏好数据上训练的分类损失。</p>
+    <h2>第 39 课：机制可解释性</h2>
+    <p class="subtitle">前几课都在改模型的外部行为；这一课往里看：<strong>模型内部到底在表示什么？</strong>单个神经元对多个无关概念都亮，说明「一个神经元 = 一个概念」这个假设不成立。稀疏自编码器（sparse autoencoder，SAE）把激活拆成远多于维度的稀疏特征，让「概念」第一次变得可命名、可引导。我们沿着「神经元为什么不可解释 → 怎么拆 → 稀疏靠什么 → 能扩多大 → 找到特征能干什么 → 边界在哪」推完。</p>
 
     <div class="lesson-goal">
       <div class="goal-label">🎯 学完这 6 步你将能够：</div>
-      <div class="goal-text">① 从 RLHF 最优解反解出隐式奖励 r=β·log(π/π_ref)，并说清 Z(x) 为什么能消去<br>② 把隐式奖励代进 Bradley-Terry，独立推出 DPO 损失<br>③ 说清 β 失效、离线拿不到新反馈、chosen 概率下降等缺陷，并知道哪个变体针对哪条</div>
+      <div class="goal-text">① 说清多义性与叠加假设，并用「特征数 / 维度」解释字典为什么要过完备<br>② 说清 L1 与每 token 活跃特征数如何共同保证稀疏<br>③ 说清「找到特征」与「证明因果」之间还差什么</div>
     </div>
 
     <div class="roadmap">
-      <div class="roadmap-title">🗺 本节推理链（6 步：从"闭式解"到"哪个变体补哪个缺陷"）</div>
+      <div class="roadmap-title">🗺 本节推理链（6 步逻辑递进：从「神经元多义」到「因果边界」）</div>
       <div class="roadmap-flow">
-        <div class="roadmap-node"><span class="rn-num">1</span><span class="rn-text">RLHF 的「奖励 − β·KL」目标有闭式解，<strong>因为</strong>带 KL 约束的最大化可以显式解出 π*，<strong>于是</strong>反解出隐式奖励 r = β·log(π/π_ref) + β·log Z(x)。</span></div>
+        <div class="roadmap-node"><span class="rn-num">1</span><span class="rn-text">要解释模型在做什么，最直接的做法是看单个神经元——但一个神经元会对多个无关概念响应（多义性），<strong>这就要求</strong>先接受「同一组 <b>representation</b> 里叠着多个概念」。<b class="rn-key">神经元本身是多义的</b>。</span></div>
         <div class="roadmap-arrow">↓</div>
-        <div class="roadmap-node"><span class="rn-num">2</span><span class="rn-text">把隐式奖励代进奖励模型的 Bradley-Terry 目标，<strong>因为</strong>两个回答作差时 β·log Z(x) 相消，<strong>于是</strong>RL 退化成一条分类损失，不再需要奖励模型和采样。</span></div>
+        <div class="roadmap-node"><span class="rn-num">2</span><span class="rn-text">既然「<b>神经元本身是多义的</b>」，n 维空间就能装下远多于 n 个概念（叠加假设）——<strong>所以</strong>要用一个更宽的字典把概念拆开：d 维激活映射到 m 维特征（m ≫ d），每个 <b>token</b> 只亮少数几个。<b class="rn-key">用过完备字典拆开</b>。</span></div>
         <div class="roadmap-arrow">↓</div>
-        <div class="roadmap-node"><span class="rn-num">3</span><span class="rn-text">损失里只剩一个 β（KL 惩罚系数）同时管「拟合偏好」和「贴住参考」，<strong>因为</strong>两头都要它管，<strong>因此</strong>β 太小允许偏离很远、易过拟合偏好噪声，β 太大一点偏离就饱和、对齐不足；偏好一边倒时 β 甚至挡不住偏离——它极敏感。</span></div>
+        <div class="roadmap-node"><span class="rn-num">3</span><span class="rn-text">既然「<b>用过完备字典拆开</b>」，字典必须稀疏才可读——<strong>所以</strong>要加 L1 惩罚，让每个 <b>token</b> 只允许少数特征同时亮，否则拆出来的仍是稠密混合。<b class="rn-key">用 L1 逼出稀疏</b>。</span></div>
         <div class="roadmap-arrow">↓</div>
-        <div class="roadmap-node"><span class="rn-num">4</span><span class="rn-text">DPO 只用固定偏好数据、训练时不自己生成答案，<strong>因为</strong>在线采样被整个砍掉，<strong>于是</strong>训练时拿不到对自己新回答的反馈，好坏只能靠固定数据推断，还要承受数据与当前策略的分布偏移。</span></div>
+        <div class="roadmap-node"><span class="rn-num">4</span><span class="rn-text">既然「<b>用 L1 逼出稀疏</b>」，这套方法能扩多大要实测，<strong>于是</strong>看三个 SAE 分别 1M / 4M / 34M 个特征，4M 档约 35% 是死特征、每 <b>token</b> 活跃不到 300 个（arXiv:2605.29358 §1.2）。<b class="rn-key">规模能扩到生产模型</b>。</span></div>
         <div class="roadmap-arrow">↓</div>
-        <div class="roadmap-node"><span class="rn-num">5</span><span class="rn-text">把 DPO 的账算全：β 敏感、依赖参考模型、chosen 概率可能下降，<strong>因为</strong>损失只看 chosen/rejected 的相对差、不看绝对概率，<strong>因此</strong>模型可能靠压 rejected 过关、chosen 绝对概率反而跌破参考模型。</span></div>
+        <div class="roadmap-node"><span class="rn-num">5</span><span class="rn-text">既然「<b>规模能扩到生产模型</b>」，找到的特征在残差流（residual stream）里就可命名、跨语言跨模态，还能用来引导（steer）模型行为——<strong>于是</strong>可解释性第一次变成可操作的旋钮。<b class="rn-key">特征可解释也可引导</b>。</span></div>
         <div class="roadmap-arrow">↓</div>
-        <div class="roadmap-node"><span class="rn-num">6</span><span class="rn-text"><strong>【支链 · 引出变体族】</strong>每条缺陷都有变体针对：IPO 让 β 重新起作用、DPOP 防 chosen 概率下跌、CPO/ORPO/SimPO 删参考模型，KTO 另把数据放宽到单条好坏标签，<strong>因此</strong>下一课逐个展开它们的损失。</span></div>
+        <div class="roadmap-node"><span class="rn-num">6</span><span class="rn-text">既然「<b>特征可解释也可引导</b>」，但特征清单不等于回路：要证明「这个特征导致某个 <b>token</b> 的这个输出」，还得做干预实验，而论文自己也说缺乏严格评估方法——<strong>所以</strong>边界在因果。<b class="rn-key">特征表不等于因果回路</b>。</span></div>
       </div>
     </div>
 
-    <div class="meta-tags"><span class="meta-tag">DPO</span><span class="meta-tag">Direct Preference Optimization</span><span class="meta-tag">Bradley-Terry</span><span class="meta-tag">Implicit Reward</span><span class="meta-tag">Reference Model</span><span class="meta-tag">Preference Alignment</span></div>
+    <div class="meta-tags"><span class="meta-tag">多义性</span><span class="meta-tag">叠加假设</span><span class="meta-tag">稀疏自编码器</span><span class="meta-tag">特征引导</span><span class="meta-tag">因果干预</span></div>
   </div>
 
   <!-- ============ CARD 1 ============ -->
   <div class="card" data-card="39-1">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">1</div><div class="card-q-content"><div class="card-q-text">RLHF 要训奖励模型、再跑 PPO，能不能绕过强化学习、直接写出最优策略的公式？</div><div class="card-q-hint">提示：先想 RLHF 在最大化什么（奖励减 KL 惩罚）；再想「带约束的优化」能不能有闭式解。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">1</div><div class="card-q-content"><div class="card-q-text">为什么单个神经元不可解释？</div><div class="card-q-hint">提示：想「一个神经元在多少种语境下都会亮」。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div><strong>DPO（Direct Preference Optimization，直接偏好优化）</strong>由 Rafailov、Sharma、Mitchell、Ermon、Manning、Finn 提出（斯坦福，arXiv:2305.18290，NeurIPS 2023）。当时痛点：RLHF 要分三段（SFT 即监督微调 → 训奖励模型 → PPO），PPO 慢、不稳定、要同时驻留 4 个模型。DPO 的起点是一个既有结论（原文写「Following prior work … it is straightforward to show」）——RLHF 那个「奖励 − β·KL 惩罚」的目标有闭式解；但原文也指出解里的配分函数 Z(x)「仍然很难估计」，所以 DPO 不去解它，而是用它反解出奖励。</div>
-      <div class="content-section"><p>上一课（第 38 课）我们为 PPO 付了四模型驻留 + 不稳定 + 调参难的代价。DPO 换个问法：<strong>如果 RLHF 的目标函数本来就有闭式解，为什么要用强化学习一步步去逼近它？</strong></p><p>可以把这<strong>类比</strong>成爬山：PPO 要先造一张地形图（奖励模型），再边走边采样试错；DPO 发现「山顶长什么样」能直接用策略自己的概率比写出来，于是省掉造地图和试错，直接对着偏好数据做梯度下降——仍是一步步走，只是少了两道工序。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>多义性（polysemanticity）：同一个神经元对多个无关概念都有响应。叠加假设（superposition hypothesis）认为模型用 n 维表示（representation）远多于 n 个概念——Anthropic 的《Scaling Monosemanticity》（Templeton 等，2024；arXiv 版 2026，arXiv:2605.29358）把它作为提取特征的前提。痛点是：如果概念是叠着放的，逐神经元看就永远看不出一条清晰的语义。</div>
+      <div class="content-section"><p>这是整课的第一问：<strong>为什么看单个神经元会看不懂？</strong></p><p><strong>因为</strong>一个神经元同时被多个概念驱动，你找不到一句话概括它。<strong>就像</strong>一个开关同时控制客厅灯、走廊灯和车库门：你没法说它是「客厅开关」，只能说它「碰巧一起管了三件事」。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 闭式解 + 反解出隐式奖励</div>
-        <div class="step"><div class="step-title">Step 1：RLHF 的最优策略有闭式形式</div>
-          <table><tr><th>量</th><th>式子</th><th>含义</th></tr><tr><td>优化目标</td><td>max E[r(x,y)] − β·KL(π ∥ π_ref)</td><td>既要高奖励，又不能偏离参考模型太远</td></tr><tr><td>最优解</td><td>π*(y|x) = (1/Z(x))·π_ref(y|x)·exp(r(x,y)/β)</td><td>参考分布乘奖励的指数</td></tr><tr><td>配分函数</td><td>Z(x) = Σ_y π_ref(y|x)·exp(r(x,y)/β)</td><td>归一化常数，让概率和为 1</td></tr></table>
+        <div class="label">🧮 第一笔账：n 维空间里塞了多少概念</div>
+        <div class="step"><div class="step-title">Step 1：一个神经元的响应</div>
+          <table><tr><th>语境</th><th>该神经元激活</th><th>相关概念</th></tr><tr><td>谈到代码报错</td><td>0.82</td><td>错误</td></tr><tr><td>谈到讽刺语气</td><td>0.76</td><td>讽刺</td></tr><tr><td>谈到法律条款</td><td>0.71</td><td>条款</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：三个语境毫不相关，激活却都高——这不是「一个概念」，而是至少三个概念共用这一个出口。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：两边取 log 反解出「隐式奖励」</div>
-          <table><tr><th>步骤</th><th>结果</th></tr><tr><td>两边取 log 再移项</td><td>r(x,y) = β·log(π*(y|x)/π_ref(y|x)) + β·log Z(x)</td></tr><tr><td>关键观察</td><td>β·log Z(x) 只跟 x 有关、跟 y 无关——它只是一个常数偏移</td></tr></table>
-          <div class="step-desc">这就是「你的语言模型其实是一个奖励模型」：<strong>奖励被策略 π 和参考 π_ref 隐式表达出来了</strong>，不用再单独训一个奖励模型。</div>
+        <div class="step"><div class="step-title">Step 2：叠加能装多少</div>
+          <table><tr><th>项</th><th>数值（示意）</th></tr><tr><td>层维度 d</td><td>512</td></tr><tr><td>若一个神经元平均承载概念</td><td>4 个</td></tr><tr><td>可表达的概念位</td><td>512×4 = <strong>2,048</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：512×4 = 2,048，是维度数的 4 倍。这就是叠加：用 512 个方向装 2,048 个概念位——代价是每个方向都不再「纯」。</div>
         </div>
-        <div class="step"><div class="step-title">Step 3：用 2 个回答把公式跑一遍（β=1）</div>
-          <table><tr><th>量</th><th>y1</th><th>y2</th></tr><tr><td>π_ref(y)</td><td>0.4</td><td>0.6</td></tr><tr><td>奖励 r(y)</td><td>1.0</td><td>0.0</td></tr><tr><td>π*(y) = π_ref·e^{r/β} / Z</td><td>0.644</td><td>0.356</td></tr></table>
-          <div class="step-desc">Z(x) = 0.4×e¹ + 0.6×e⁰ = 0.4×2.718 + 0.6 = 1.687；π*(y1) = 0.4×2.718/1.687 = 0.644，π*(y2) = 0.6/1.687 = 0.356。反解：r(y1) = log(0.644/0.4) + log(1.687) = 0.477 + 0.523 = 1.0 ✓——公式自洽。</div>
+        <div class="step"><div class="step-title">Step 3：为什么叠加一定带来干扰</div>
+          <table><tr><th>概念数</th><th>正交方向数</th><th>是否必须叠加</th></tr><tr><td>≤512</td><td>512</td><td>否（可一一对应）</td></tr><tr><td>2,048</td><td>512</td><td><strong>是</strong></td></tr><tr><td>10,000</td><td>512</td><td>是（干扰更强）</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：512 维空间最多 512 个两两正交方向；要装 2,048 个概念，平均每个方向叠 4 个——这 4 个概念在同一组权重上互相干扰。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 留下什么问题</div><p>目标有闭式解 → 奖励能用策略自身表示，RL 可换成对策略参数的分类损失（仍要梯度下降）；没有闭式解 → 只能先训奖励模型、再用 PPO 在线逼近。<strong>下一个问题：反解出的这个 r 里还带着讨厌的 Z(x)，怎么把它变成能直接梯度下降的损失？</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 核心矛盾</div><p>逐神经元看 → 每条解释都不干净（一个出口管 3 件事）；承认叠加 → 才能去找「一个方向 = 一个概念」的稀疏表示。下一张问：既然概念是叠着放的，能不能用更宽的字典把它们拆开？</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','39-1')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','39-1')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-39-1" class="llm-section"><button class="llm-btn" onclick="startChat('39-1')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-1"><div class="chat-toolbar"><button onclick="copyChat('39-1')">📋 复制对话</button><button onclick="clearChat('39-1')">🗑 清空</button><button onclick="stopLLM('39-1')" id="stop-btn-39-1" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-1')" id="regen-btn-39-1" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-1"><div class="role-label">AI 助教</div><div class="msg-content">👋 对 DPO 的闭式解有疑问？比如"Z(x) 到底是什么""为什么反解出来的 r 叫隐式奖励？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="39-1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-1')}" rows="1" placeholder="例如：这个闭式解是怎么求出来的？"></textarea><button onclick="sendLLM('39-1')">发送</button></div></div></div>
+      <div id="tab-ai-39-1" class="llm-section"><button class="llm-btn" onclick="startChat('39-1')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-1"><div class="chat-toolbar"><button onclick="copyChat('39-1')">📋 复制对话</button><button onclick="clearChat('39-1')">🗑 清空</button><button onclick="stopLLM('39-1')" id="stop-btn-39-1" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-1')" id="regenerate-btn-39-1" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-1"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「神经元为什么不可解释」有疑问？比如「多义性有多普遍」「叠加是什么意思」？<br><br>我用 512 维、4 个概念的例子把叠加算给你看。</div></div><div class="chat-input-row"><textarea data-input="39-1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-1')}" rows="1" placeholder="例如：一个神经元怎么会管三件事？"></textarea><button onclick="sendLLM('39-1')">发送</button></div></div></div>
       <div id="tab-qna-39-1" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('39-1')">🔄 换一批</button></div><div class="qna-list" data-qna="39-1"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <!-- ============ CARD 2 ============ -->
   <div class="card" data-card="39-2">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">2</div><div class="card-q-content"><div class="card-q-text">反解出的隐式奖励 r=β·log(π/π_ref)，怎么变成一个能直接梯度下降的损失函数？</div><div class="card-q-hint">提示：先想奖励模型是怎么训的（Bradley-Terry 把「更喜欢」变成概率）；再把隐式奖励代进去，看 Z(x) 去哪了。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">2</div><div class="card-q-content"><div class="card-q-text">如果概念比神经元多，怎么把它们拆出来？</div><div class="card-q-hint">提示：想「用一个更宽的层 + 强制稀疏」。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div><strong>Bradley-Terry 模型</strong>（1952）把「成对比较」变成概率：P(y_w ≻ y_l | x) = σ(r_w − r_l)，奖励模型就是按这个目标训的。DPO 把上一卡反解出的 r = β·log(π/π_ref) + β·log Z(x) 代进去——<strong>两个回答作差时 β·log Z(x) 相消</strong>，于是奖励差只依赖 π 和 π_ref 的对数概率，训练奖励模型、采样这些步骤全都不需要了。</div>
-      <div class="content-section"><p>上一张卡片反解出了隐式奖励。现在把它接进奖励模型的训练目标（Bradley-Terry），惊喜就出现了：<strong>那个讨厌的配分函数 Z(x) 在作差时自动消掉。</strong></p><p>可以把这<strong>类比</strong>成比咖啡甜度：两杯咖啡都加了同量的糖（Z(x)），比较谁更甜时糖抵消了，只剩咖啡豆本身（π 对 π_ref）的差异——所以根本不用知道加了多少糖。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>稀疏自编码器（sparse autoencoder，SAE）是一个「宽字典」：编码器把 d 维激活映射到 m 维特征（m ≫ d），解码器再从稀疏特征重建原激活。Anthropic 用它从 Claude 3 Sonnet 的残差流（残差流 = 每层都读写的那条主干向量）里提取特征，摘要原文："We trained sparse autoencoders with up to 34 million features on the model's middle layer residual stream, using scaling laws to guide hyperparameter selection."</div>
+      <div class="content-section"><p>上一张确认概念是叠着放的；这一张问：<strong>怎么把叠着的概念拆开？</strong></p><p><strong>因为</strong>叠加的本质是「方向不够用」，那就借一组更多的方向（字典），并强制每次只用少数几个。<strong>就像</strong>把一杯混合果汁倒进 8 个标注清楚的格子：总量不变，但每格只装一种味道。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 从 Bradley-Terry 到 DPO 损失</div>
-        <div class="step"><div class="step-title">Step 1：Bradley-Terry 概率 + 隐式奖励</div>
-          <table><tr><th>量</th><th>式子</th></tr><tr><td>更喜欢 y_w 的概率</td><td>P(y_w ≻ y_l) = σ(r(y_w) − r(y_l))</td></tr><tr><td>奖励差（Z 消去后）</td><td>r(y_w) − r(y_l) = β·[log(π_w/ref_w) − log(π_l/ref_l)]</td></tr></table>
+        <div class="label">🧮 第二笔账：8 倍过完备字典</div>
+        <div class="step"><div class="step-title">Step 1：字典有多宽</div>
+          <table><tr><th>项</th><th>数值（示意）</th></tr><tr><td>激活维度 d</td><td>512</td></tr><tr><td>特征数 m</td><td>4,096</td></tr><tr><td>过完备倍数 m÷d</td><td><strong>8×</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：4,096÷512 = 8。字典比原空间宽 8 倍，才有空间把叠在一起的概念分到不同方向。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：最大化似然 = 最小化负对数</div>
-          <table><tr><th>目标</th><th>式子</th></tr><tr><td>DPO 损失</td><td>L = −log σ(β·log(π_w/ref_w) − β·log(π_l/ref_l))</td></tr></table>
-          <div class="step-desc">这就是一条二分类的交叉熵损失：<strong>奖励模型、参考模型以外的采样、强化学习，全部消失</strong>，只剩策略 π 和参考 π_ref 的对数概率比。</div>
+        <div class="step"><div class="step-title">Step 2：每次只亮几个</div>
+          <table><tr><th>项</th><th>数值（示意）</th></tr><tr><td>每个 token 允许亮的特征</td><td>32 个</td></tr><tr><td>占字典比例</td><td>32÷4,096 = <strong>0.78%</strong></td></tr><tr><td>其余</td><td>4,064 个置零</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：32÷4,096 ≈ 0.0078，即 0.78%。这里的 32/4,096 是为好算的示意比例；论文 4M 档是每 token &lt;300（下一张给真实读数）。稀疏的意思是「绝大多数特征不参与解释这个 token」——这样单个特征才可能对应单一概念。</div>
         </div>
-        <div class="step"><div class="step-title">Step 3：数字走查（β=0.1）</div>
-          <table><tr><th>量</th><th>chosen (w)</th><th>rejected (l)</th></tr><tr><td>策略概率 π</td><td>0.5</td><td>0.2</td></tr><tr><td>参考概率 π_ref</td><td>0.3</td><td>0.4</td></tr><tr><td>log-ratio = log(π/π_ref)</td><td>+0.511</td><td>−0.693</td></tr></table>
-          <div class="step-desc">差值 d = 0.511 − (−0.693) = 1.204；Δ = β·d = 0.1×1.204 = 0.120；σ(0.120) = 0.530；L = −log 0.530 = 0.635。</div>
+        <div class="step"><div class="step-title">Step 3：重建要求「拆得开还得拼得回」</div>
+          <table><tr><th>方向</th><th>变换</th><th>形状</th></tr><tr><td>编码</td><td>x → 稀疏码 z</td><td>512 → 4,096</td></tr><tr><td>解码</td><td>z → x̂</td><td>4,096 → 512</td></tr><tr><td>损失</td><td>重建误差 + L1</td><td>——</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：只稀疏不重建，字典可以随便编；只重建不稀疏，又回到稠密混合。两个约束必须同时成立，拆出来的特征才有意义。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 留下什么问题</div><p>Z(x) 在作差中消去 → 不训奖励模型、不采样、一条分类损失搞定；Z(x) 不消 → 必须对每个 x 求那个 Σ 求和（要遍历所有可能的回答序列，不可行），DPO 就做不成。<strong>下一个问题：损失里这个 β 为什么差一点就差很多？</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 核心矛盾</div><p>有 SAE → 512 维激活被拆成 4,096 个候选方向，每个 token 只用 32 个（0.78%），特征开始可命名；没有 → 只能逐神经元看，解释始终是混合的。但「稀疏」不是免费的，下一张看 L1 怎么逼出来、代价是什么。</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','39-2')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','39-2')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-39-2" class="llm-section"><button class="llm-btn" onclick="startChat('39-2')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-2"><div class="chat-toolbar"><button onclick="copyChat('39-2')">📋 复制对话</button><button onclick="clearChat('39-2')">🗑 清空</button><button onclick="stopLLM('39-2')" id="stop-btn-39-2" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-2')" id="regen-btn-39-2" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-2"><div class="role-label">AI 助教</div><div class="msg-content">👋 对 DPO 损失有疑问？比如"Z(x) 为什么能消掉""这和二分类到底差在哪？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="39-2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-2')}" rows="1" placeholder="例如：能不能不消 Z(x) 直接算？"></textarea><button onclick="sendLLM('39-2')">发送</button></div></div></div>
+      <div id="tab-ai-39-2" class="llm-section"><button class="llm-btn" onclick="startChat('39-2')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-2"><div class="chat-toolbar"><button onclick="copyChat('39-2')">📋 复制对话</button><button onclick="clearChat('39-2')">🗑 清空</button><button onclick="stopLLM('39-2')" id="stop-btn-39-2" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-2')" id="regenerate-btn-39-2" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-2"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「过完备字典」有疑问？比如「为什么要 8 倍宽」「重建误差怎么算」？<br><br>我用 512→4,096、32 个非零的例子把账算给你看。</div></div><div class="chat-input-row"><textarea data-input="39-2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-2')}" rows="1" placeholder="例如：特征数比维度多，为什么不会更乱？"></textarea><button onclick="sendLLM('39-2')">发送</button></div></div></div>
       <div id="tab-qna-39-2" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('39-2')">🔄 换一批</button></div><div class="qna-list" data-qna="39-2"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <!-- ============ CARD 3 ============ -->
   <div class="card" data-card="39-3">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">3</div><div class="card-q-content"><div class="card-q-text">损失里的 β 参数，为什么取 0.01 和取 1 会差出完全不同的结果？</div><div class="card-q-hint">提示：先想 β 在 RLHF 目标里是 KL 惩罚系数，惩罚越重模型越不敢偏离参考；再看它进损失后对梯度做了什么。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">3</div><div class="card-q-content"><div class="card-q-text">稀疏靠什么保证？</div><div class="card-q-hint">提示：想 L1 惩罚与「每个 token 只允许少数特征亮」。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div>β 本是 RLHF 目标「奖励 − β·KL」里的 <strong>KL 惩罚系数</strong>。DPO 论文（arXiv:2305.18290）默认 β=0.1（摘要任务用 0.5），并说明未认真调 β；β 敏感是后续实践与变体论文反复指出的问题。机制：β 太小 → 惩罚弱 → 模型敢大幅偏离 π_ref → 过拟合偏好标注里的噪声；β 太大 → 惩罚强 → 模型被钉在 π_ref 附近 → 对齐不足。</div>
-      <div class="content-section"><p>上一张卡片的损失里只剩一个超参 β。它一头管「拟合偏好」，一头管「别偏离参考模型」——<strong>两头都要它管，所以特别敏感。</strong></p><p>可以把这<strong>类比</strong>成教练手里的缰绳：松了马乱跑（过拟合噪声），紧了马原地不动（对齐不足）——正好卡在中间一小段才好用。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>稀疏由两项约束共同保证：损失里的 L1 惩罚（把激活绝对值之和压小），以及每个 token 的活跃特征数（L0）目标。Anthropic 论文 §1.2 给出的口径是 L1 系数取 5、每 token 活跃特征数远小于特征总数；到生产规模时，三档 SAE 每 token 活跃都不到 300 个（arXiv:2605.29358 §1.2 与附表；论文原值 1,048,576 / 4,194,304 / 33,554,432，本课取整为 1M / 4M / 34M）。</div>
+      <div class="content-section"><p>上一张把字典做宽了；这一张问：<strong>宽字典凭什么不变成「每个特征都亮一点」？</strong></p><p><strong>因为</strong>如果没有任何惩罚，编码器会把一个激活摊到几千个特征上，虽然重建误差小，但每个特征都只是一点点，仍然不可读。<strong>所以</strong>必须用 L1 让「多用特征」变贵——<strong>就像</strong>按总重量收费：摊得越散不改变总价，所以还要再加一条「限盘数」，才能逼出「只拿几样、每样都重」。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 同一个 log-ratio 差值，β 不同 → 损失天差地别</div>
-        <div class="step"><div class="step-title">Step 1：固定 chosen 比 rejected 的 log-ratio 高 d = 4.2</div>
-          <table><tr><th>量</th><th>式子</th></tr><tr><td>奖励差标度</td><td>Δ = β·d</td></tr><tr><td>概率</td><td>σ(Δ) = 1/(1 + e^{−Δ})</td></tr><tr><td>损失</td><td>L = −log σ(Δ)</td></tr></table>
+        <div class="label">🧮 第三笔账：L1 与活跃数怎么一起压</div>
+        <div class="step"><div class="step-title">Step 1：L1 惩罚在算什么</div>
+          <table><tr><th>稀疏码</th><th>绝对值之和</th><th>L1 惩罚（系数 5）</th></tr><tr><td>[0.8, 0.2, 0, …]</td><td>1.0</td><td>5.0</td></tr><tr><td>[0.4, 0.3, 0.3, …]</td><td>1.0</td><td>5.0</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：系数 5 见论文 §1.2；两种码的 L1 相同，但第二种摊在更多特征上——所以 L1 还要配合「活跃数」目标，才能逼出「少数几个大值」而不是「很多小值」。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：四个 β 的结果</div>
-          <table><tr><th>β</th><th>Δ = β·d</th><th>σ(Δ)</th><th>L</th><th>现象</th></tr><tr><td>0.01</td><td>0.042</td><td>0.511</td><td>0.672</td><td>离饱和还远，损失还会推着偏离继续变大</td></tr><tr><td>0.1</td><td>0.42</td><td>0.604</td><td>0.505</td><td>还在拉开</td></tr><tr><td>0.5</td><td>2.1</td><td>0.891</td><td>0.116</td><td>接近饱和</td></tr><tr><td>1.0</td><td>4.2</td><td>0.985</td><td>0.015</td><td>已饱和：这点偏离就够了，梯度≈0</td></tr></table>
-          <div class="step-desc">训练从 π=π_ref 出发（d=0、σ=0.5），任何 β 起点都一样；固定 d 横比只说明：<strong>同样的偏离量，β 越大越早饱和</strong>。β=1 时 σ=0.985 不是病，而是这一对已用很小的偏离分开了。</div>
+        <div class="step"><div class="step-title">Step 2：生产规模的活跃数</div>
+          <table><tr><th>特征总数</th><th>每 token 活跃</th><th>占比</th></tr><tr><td>4,000,000</td><td>&lt; 300</td><td>0.0075%</td></tr><tr><td>34,000,000</td><td>&lt; 300</td><td>0.00088%</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：300÷4,000,000 = 0.000075（0.0075%）；300÷34,000,000 ≈ 0.0000088（0.00088%）。特征越多，单个 token 用到的比例越小，可读性才守得住。</div>
         </div>
-        <div class="step"><div class="step-title">Step 3：要把 σ 推到 0.9，策略得偏离参考多远</div>
-          <table><tr><th>β</th><th>所需 d = ln 9 ÷ β</th><th>含义</th></tr><tr><td>0.01</td><td>219.7</td><td>要偏离极远才停：易把偏好噪声也学进去</td></tr><tr><td>0.1</td><td>22.0</td><td>中间</td></tr><tr><td>0.5</td><td>4.4</td><td>中间</td></tr><tr><td>1.0</td><td>2.2</td><td>稍一偏离就停：被钉在 π_ref 附近、对齐不足</td></tr></table>
-          <div class="step-desc">σ(β·d)=0.9 ⇔ β·d = ln 9 ≈ 2.197，所以 d = 2.197 ÷ β：β 从 0.01 到 1 差 100 倍，策略被允许的偏离量也差 100 倍——<strong>这才是「β 敏感」的数字真相。</strong>更糟的是，若某对偏好在数据里总是一边倒，损失要 d→∞ 才降到 0，β 再大也挡不住偏离（IPO 指出的「KL 正则失效」，Card 6）。</div>
+        <div class="step"><div class="step-title">Step 3：代价——死特征</div>
+          <table><tr><th>特征总数</th><th>死特征比例</th><th>死特征数</th></tr><tr><td>4M 档</td><td>约 35%</td><td>约 1,400,000</td></tr><tr><td>34M 档</td><td>约 65%</td><td>约 22,100,000</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：4,000,000×0.35 = 1,400,000；34,000,000×0.65 = 22,100,000。死特征 = 几乎从不在任何 token 上激活的特征，等于白占字典位——这是稀疏训练的典型代价（论文 §1.2 口径）。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 留下什么问题</div><p>β 太小 → 允许偏离很远、易过拟合噪声；β 太大 → 一点偏离就饱和、对齐不足。两头都不能要，得靠人工一格一格试。<strong>下一个问题：DPO 训练时只吃现成数据、不自己生成答案，会失去什么？</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 核心矛盾</div><p>有 L1 + 活跃数约束 → 每 token 只亮不到 300 个（4M 档 0.0075%），特征可读；没有 → 激活摊薄到几千个特征上，字典再宽也读不出概念。代价是约 35% 的特征变成死特征。下一张看这套方法能不能扩到生产规模。</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','39-3')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','39-3')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-39-3" class="llm-section"><button class="llm-btn" onclick="startChat('39-3')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-3"><div class="chat-toolbar"><button onclick="copyChat('39-3')">📋 复制对话</button><button onclick="clearChat('39-3')">🗑 清空</button><button onclick="stopLLM('39-3')" id="stop-btn-39-3" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-3')" id="regen-btn-39-3" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-3"><div class="role-label">AI 助教</div><div class="msg-content">👋 对 β 敏感有疑问？比如"β 大了不是惩罚更强吗，怎么会学不动？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="39-3" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-3')}" rows="1" placeholder="例如：β 取多大才算合适？"></textarea><button onclick="sendLLM('39-3')">发送</button></div></div></div>
+      <div id="tab-ai-39-3" class="llm-section"><button class="llm-btn" onclick="startChat('39-3')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-3"><div class="chat-toolbar"><button onclick="copyChat('39-3')">📋 复制对话</button><button onclick="clearChat('39-3')">🗑 清空</button><button onclick="stopLLM('39-3')" id="stop-btn-39-3" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-3')" id="regenerate-btn-39-3" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-3"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「L1 与活跃数」有疑问？比如「L1 系数 5 怎么来的」「死特征能不能救」？<br><br>我用 4M 特征、300 活跃、35% 死特征的数算给你看。</div></div><div class="chat-input-row"><textarea data-input="39-3" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-3')}" rows="1" placeholder="例如：为什么特征越多，死特征越多？"></textarea><button onclick="sendLLM('39-3')">发送</button></div></div></div>
       <div id="tab-qna-39-3" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('39-3')">🔄 换一批</button></div><div class="qna-list" data-qna="39-3"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <!-- ============ CARD 4 ============ -->
   <div class="card" data-card="39-4">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">4</div><div class="card-q-content"><div class="card-q-text">DPO 训练时只用固定的偏好数据集、不自己生成新答案，会失去什么？</div><div class="card-q-hint">提示：先想 PPO 训练时每轮都会从当前策略采样新回答让奖励模型打分；DPO 没有这一步，那「新答案」从哪来？</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">4</div><div class="card-q-content"><div class="card-q-text">这套方法能扩到生产模型吗？</div><div class="card-q-hint">提示：找三个 SAE 的规模，以及 4M 档的死特征比例与活跃数。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div>DPO 是 <strong>离线（offline）</strong>方法：偏好数据集 {prompt, chosen, rejected} 是事先采好的，训练时策略只在固定答案上算概率，<strong>不再生成新答案</strong>。对比 PPO/GRPO（分组相对策略优化）的 <strong>在线（online）</strong>：每轮从当前策略采样新回答、用奖励模型/规则打分，能探索到数据集里没有的答案。</div>
-      <div class="content-section"><p>上一张卡片看到 β 敏感是「参数」问题。这一张是「数据」问题：<strong>DPO 把「探索」这一步整个砍掉了。</strong></p><p>可以把这<strong>类比</strong>成备考：一个学生只看「老师批好的真题」（offline），也许能举一反三写出更好的解法，但没人批改他的新写法；另一个学生边做边交给老师批（online），新写法对不对当场就知道。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>Anthropic 在 Claude 3 Sonnet 的中间层残差流上训练了三个规模的 SAE：摘要写的是 "up to 34 million features"，论文 §1.2 给出三档为 1M / 4M / 34M，并用缩放规律（scaling laws）选超参。痛点是：能不能扩，不看「论文说可以」，要看规模上去后特征还读不读得懂、死特征比例是否失控。</div>
+      <div class="content-section"><p>上一张算清了稀疏的代价；这一张问：<strong>把规模提上去，代价会不会失控？</strong></p><p><strong>因为</strong>特征数从 1M 涨到 34M 是 34 倍，若死特征比例同步上升，可用特征反而可能变少。<strong>所以</strong>要同时看三档的规模、死特征与活跃数——<strong>就像</strong>换更大的仓库：面积翻倍不等于可用面积翻倍，还要看有多少死角。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 离线 vs 在线：探索空间差多少</div>
-        <div class="step"><div class="step-title">Step 1：训练时各自「生成」多少新答案</div>
-          <table><tr><th>方法</th><th>训练时的数据来源</th><th>新生成的答案数</th></tr><tr><td>离线 DPO</td><td>固定 N 个 prompt × 每 prompt 1 对 (chosen, rejected)</td><td>0</td></tr><tr><td>在线 GRPO</td><td>每轮从当前策略采样 G 个新回答（G=8~64 为示意；DeepSeekMath 每题采 64 个）</td><td>每轮 N×G 个</td></tr></table>
+        <div class="label">🧮 第四笔账：三档 SAE 的规模与损耗</div>
+        <div class="step"><div class="step-title">Step 1：三档特征数</div>
+          <table><tr><th>档位</th><th>特征数</th><th>相对最小档</th></tr><tr><td>小</td><td>1,000,000</td><td>1×</td></tr><tr><td>中</td><td>4,000,000</td><td>4×</td></tr><tr><td>大</td><td>34,000,000</td><td><strong>34×</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：4÷1 = 4；34÷1 = 34。规模跨度 34 倍，说明「能不能扩」已经被实测覆盖。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：上限被数据封死</div>
-          <table><tr><th>情形</th><th>结果</th></tr><tr><td>数据集 chosen 的奖励只有 0.5（及格），真正最优是 1.0（示意）</td><td>离线 DPO 拉大 chosen 与 rejected 的相对差，策略可能泛化出高于 0.5 的回答，但训练中没人给这些新回答打分，好坏全靠泛化</td></tr><tr><td>在线方法每轮采样</td><td>每个新回答都被打分，采到接近 1.0 的答案能被立即强化，采到坏答案也能被立即压下去</td></tr></table>
-          <div class="step-desc">关键：离线的损失再低，也只证明「模型拟合了这批固定数据」。DPO 并不是模仿 chosen，原文在 Anthropic-HH 上它的回答就超过了数据里的 chosen；<strong>它失去的是对自身新回答的反馈</strong>，加上训练数据来自别的策略，分布一偏就没法纠正。在线采样正是持续拿到新反馈的办法，DPO 把它关掉了。</div>
+        <div class="step"><div class="step-title">Step 2：4M 档的可用特征</div>
+          <table><tr><th>项</th><th>数值</th></tr><tr><td>特征总数</td><td>4,000,000</td></tr><tr><td>死特征比例</td><td>约 35%</td></tr><tr><td>死特征数</td><td>1,400,000</td></tr><tr><td>可用特征</td><td><strong>2,600,000</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：4,000,000×0.35 = 1,400,000；4,000,000−1,400,000 = 2,600,000。扩规模确实换来更多可用特征，但有三成多白占。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 3：规模变大，可读性靠什么守</div>
+          <table><tr><th>守住的条件</th><th>数值</th></tr><tr><td>每 token 活跃特征</td><td>&lt; 300</td></tr><tr><td>L1 系数</td><td>5（§1.2）</td></tr><tr><td>超参选择</td><td>按缩放规律</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：特征数涨 34 倍，活跃数仍压在 300 以下——稀疏度必须随规模同步收紧，否则「特征越多越读不懂」。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 4：论文自己承认的边界</div>
+          <table><tr><th>结论</th><th>摘要原文</th></tr><tr><td>特征不完整</td><td>our suite of features is incomplete</td></tr><tr><td>缺乏严格评估</td><td>we lack rigorous methods for evaluating whether our features faithfully capture model computations</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：这两句必须和「34M 特征」一起引；只引规模不引边界，就是把论文的限定丢掉。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 留下什么问题</div><p>有在线采样 → 新回答都有反馈、能持续纠偏；没有 → 只能靠固定数据泛化，学偏了也不知道。<strong>下一个问题：除了 β 敏感和没探索，DPO 自己还藏着哪些缺陷？</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 核心矛盾</div><p>有一手读数 → 三档 1M/4M/34M、4M 档 35% 死特征（可用 2.6M）、每 token 活跃 &lt;300、L1=5；没有 → 只记住「34M 特征」这个规模数字，忽略死特征与论文自述的边界。下一张看这些特征能拿来做什么。</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','39-4')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','39-4')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-39-4" class="llm-section"><button class="llm-btn" onclick="startChat('39-4')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-4"><div class="chat-toolbar"><button onclick="copyChat('39-4')">📋 复制对话</button><button onclick="clearChat('39-4')">🗑 清空</button><button onclick="stopLLM('39-4')" id="stop-btn-39-4" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-4')" id="regen-btn-39-4" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-4"><div class="role-label">AI 助教</div><div class="msg-content">👋 对离线无探索有疑问？比如"离线就一定比在线差吗？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="39-4" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-4')}" rows="1" placeholder="例如：能不能离线 + 在线混合？"></textarea><button onclick="sendLLM('39-4')">发送</button></div></div></div>
+      <div id="tab-ai-39-4" class="llm-section"><button class="llm-btn" onclick="startChat('39-4')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-4"><div class="chat-toolbar"><button onclick="copyChat('39-4')">📋 复制对话</button><button onclick="clearChat('39-4')">🗑 清空</button><button onclick="stopLLM('39-4')" id="stop-btn-39-4" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-4')" id="regenerate-btn-39-4" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-4"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「能不能扩到生产规模」有疑问？比如「35% 死特征算多吗」「为什么活跃数要压到 300 以下」？<br><br>我按 1M/4M/34M 三档算给你看。</div></div><div class="chat-input-row"><textarea data-input="39-4" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-4')}" rows="1" placeholder="例如：4M 档有多少特征真的能用？"></textarea><button onclick="sendLLM('39-4')">发送</button></div></div></div>
       <div id="tab-qna-39-4" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('39-4')">🔄 换一批</button></div><div class="qna-list" data-qna="39-4"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <!-- ============ CARD 5 ============ -->
   <div class="card" data-card="39-5">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">5</div><div class="card-q-content"><div class="card-q-text">DPO 这么简洁，它自己还藏着哪些缺陷？</div><div class="card-q-hint">提示：从三条线索想——β 那关过了吗、参考模型砍了吗、损失只看「相对差」不看「绝对概率」会怎样？</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">5</div><div class="card-q-content"><div class="card-q-text">找到特征能干什么？</div><div class="card-q-hint">提示：想「放大或抑制某个特征，模型行为会怎么变」。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div>DPO 的三个已知缺陷：① <strong>β 敏感</strong>（Card 3）；② <strong>依赖参考模型 π_ref</strong>——损失要用 π_ref 的对数概率，默认训练时策略 + 参考同时驻留 2 个模型；因为数据是离线固定的，也可在训练前一次算好缓存（TRL 的 <code>precompute_ref_log_probs</code>，文档写明此时参考模型不必留在显存），但这次前向计算和对 π_ref 的依赖省不掉；③ <strong>chosen 概率下降</strong>（文献称 likelihood displacement，Razin et al., arXiv:2410.08847；Smaug/DPOP, arXiv:2402.13228 从理论上证明标准 DPO 会出现）——损失只看 chosen 与 rejected 的 log-ratio 差，不看绝对概率，模型可能同时压低两者的概率来凑差值。</div>
-      <div class="content-section"><p>上一张卡片看到探索被砍。现在把 DPO 的账算全：<strong>三条缺陷，第三条（chosen 概率下降）最反直觉。</strong></p><p>可以把这<strong>类比</strong>成一场比赛：DPO 只要求「冠军必须比最后一名高」，却不要求冠军自己「够快」——选手们可能一起跑慢，只要差距拉开，损失照样下降。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>论文摘要列了三类结果：特征跨语言跨模态（"multilingual and multimodal (generalizing to images despite text-only training)"）、对具体实例与抽象讨论都响应、并且「can be used to steer model behavior in ways consistent with their interpretations」。还点名了若干概念：讽刺、代码错误、欺骗、权力寻求、谄媚、偏见。</div>
+      <div class="content-section"><p>上一张确认规模能扩；这一张问：<strong>找到这些特征，能拿它们做什么？</strong></p><p><strong>因为</strong>一个特征如果能被单独放大或抑制，就等于在残差流（residual stream）的激活上给模型加了一个语义旋钮（拧的是这个特征的激活值）。<strong>就像</strong>调音台：每个推子只控制一路声音，推高「人声」不会动「鼓」。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 chosen 概率下降：损失在降，chosen 的绝对概率却跌破参考模型</div>
-        <div class="step"><div class="step-title">Step 1：从训练开始到某个检查点的概率变化（示意）</div>
-          <table><tr><th>回答</th><th>参考 π_ref</th><th>训练开始（π=π_ref）</th><th>某检查点</th><th>变化</th></tr><tr><td>chosen（π_w）</td><td>0.3</td><td>0.3</td><td>0.25</td><td>跌破参考</td></tr><tr><td>rejected（π_l）</td><td>0.4</td><td>0.4</td><td>0.05</td><td>掉得更狠</td></tr></table>
+        <div class="label">🧮 第五笔账：一个特征的覆盖率与引导效果</div>
+        <div class="step"><div class="step-title">Step 1：一个特征影响多少 token</div>
+          <table><tr><th>项</th><th>数值（示意）</th></tr><tr><td>文档 token 数</td><td>1,000</td></tr><tr><td>该特征触发比例</td><td>8%</td></tr><tr><td>被影响 token</td><td>1,000×8% = <strong>80</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：1,000×0.08 = 80。特征的「管辖范围」是有限的，所以引导一个特征只会改变局部行为，不会重写整段。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：log-ratio 差反而变大（β=0.1）</div>
-          <table><tr><th>时刻</th><th>d = log(π_w/ref_w) − log(π_l/ref_l)</th><th>L = −log σ(β·d)</th></tr><tr><td>训练开始</td><td>log(0.3/0.3) − log(0.4/0.4) = 0</td><td>0.693</td></tr><tr><td>某检查点</td><td>log(0.25/0.3) − log(0.05/0.4) = −0.182 + 2.079 = 1.897</td><td>0.603</td></tr></table>
-          <div class="step-desc">损失从 0.693 降到 0.603，<strong>但 chosen 的绝对概率从 0.3 掉到 0.25、跌到参考模型之下——模型反而更少说「好话」了</strong>。原因：损失只看相对差、不看绝对值，模型可以靠「把 rejected 压得更狠」过关。</div>
+        <div class="step"><div class="step-title">Step 2：放大与抑制的方向相反</div>
+          <table><tr><th>操作</th><th>效果（示意）</th><th>用途</th></tr><tr><td>放大 2×</td><td>相关概念更常出现</td><td>让模型更「像」该概念</td></tr><tr><td>抑制到 0</td><td>相关概念消失</td><td>消融实验</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：放大 2× 是示意强度，真实强度要扫；但「放大与抑制互为反操作」这一点，让因果检验变成可能。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 3：跨语言跨模态说明什么</div>
+          <table><tr><th>现象</th><th>含义</th></tr><tr><td>同一特征在中英文都亮</td><td>特征不是「词面」而是「概念」</td></tr><tr><td>纯文本训练却对图像响应</td><td>概念表示可以跨模态迁移</td></tr><tr><td>对抽象讨论也响应</td><td>不只匹配具体实例</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：这三条正是摘要里 multilingual / multimodal / abstract 的原意；引用时不能删掉「在什么上泛化」。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 4：能引导，就能做安全评估</div>
+          <table><tr><th>特征类别</th><th>可做的实验</th></tr><tr><td>欺骗、谄媚、偏见</td><td>放大后看输出是否变差</td></tr><tr><td>权力寻求</td><td>抑制后看行为是否改变</td></tr><tr><td>代码错误</td><td>定位到具体 bug 类型</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：摘要点名这些特征「causally influence model outputs when manipulated」——这就是「引导即因果证据」的入口。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 留下什么问题</div><p>只看相对差 → chosen 概率可能下降；补上对 chosen 绝对概率的约束 → 才稳。<strong>下一个问题：这些缺陷，后来被哪些变体分别补上了？</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 核心矛盾</div><p>有可引导特征 → 每个特征只影响约 8% 的 token（1,000 里 80 个），可以局部放大/抑制，做消融与安全评估；没有 → 只能看输入输出，改不了内部。但「能引导」还不等于「懂回路」，下一张讲边界。</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','39-5')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','39-5')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-39-5" class="llm-section"><button class="llm-btn" onclick="startChat('39-5')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-5"><div class="chat-toolbar"><button onclick="copyChat('39-5')">📋 复制对话</button><button onclick="clearChat('39-5')">🗑 清空</button><button onclick="stopLLM('39-5')" id="stop-btn-39-5" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-5')" id="regen-btn-39-5" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-5"><div class="role-label">AI 助教</div><div class="msg-content">👋 对 DPO 退化有疑问？比如"退化在真实训练里严重吗？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="39-5" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-5')}" rows="1" placeholder="例如：退化具体是怎么发生的？"></textarea><button onclick="sendLLM('39-5')">发送</button></div></div></div>
+      <div id="tab-ai-39-5" class="llm-section"><button class="llm-btn" onclick="startChat('39-5')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-5"><div class="chat-toolbar"><button onclick="copyChat('39-5')">📋 复制对话</button><button onclick="clearChat('39-5')">🗑 清空</button><button onclick="stopLLM('39-5')" id="stop-btn-39-5" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-5')" id="regenerate-btn-39-5" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-5"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「特征能干什么」有疑问？比如「怎么放大一个特征」「跨语言为什么是同一个特征」？<br><br>我按 8% 覆盖率、1,000 token 的例子算影响范围。</div></div><div class="chat-input-row"><textarea data-input="39-5" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-5')}" rows="1" placeholder="例如：放大一个特征，会让模型说什么？"></textarea><button onclick="sendLLM('39-5')">发送</button></div></div></div>
       <div id="tab-qna-39-5" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('39-5')">🔄 换一批</button></div><div class="qna-list" data-qna="39-5"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <!-- ============ CARD 6 ============ -->
   <div class="card" data-card="39-6">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">6</div><div class="card-q-content"><div class="card-q-text">DPO 的 β 失效、chosen 概率下降、依赖参考模型这几条缺陷，后来的变体分别改了损失的哪一项？</div><div class="card-q-hint">提示：先想每个缺陷要「改损失的哪一项」才能补；再看是不是每个变体都正好对应一条缺陷。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">6</div><div class="card-q-content"><div class="card-q-text">找到了特征，为什么还不能说「我懂了模型」？</div><div class="card-q-hint">提示：想「知道有哪些零件」与「知道它们怎么连」的差别。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div>DPO 之后出现一批变体：<strong>IPO</strong>（Azar et al., arXiv:2310.12036）指出偏好确定或接近确定时 DPO 会把概率推到 0/1、完全忽略 KL 正则（β 失效、过拟合），改用平方损失让正则重新起作用；<strong>DPOP</strong>（Smaug, Pal et al., arXiv:2402.13228）针对 chosen 概率下降，加一项「chosen 跌破参考就罚」；<strong>KTO</strong>（Ethayarajh et al., arXiv:2402.01306）只需单个回答的好坏、不需配对，处理「无偏好对」数据；<strong>CPO</strong>（Xu et al., arXiv:2401.08417，机器翻译论文）针对 DPO 要同时跑参考模型导致的显存翻倍与速度变慢，去掉参考模型，并加正例 NLL（行为克隆正则）防止偏离优选数据分布；<strong>ORPO</strong>（Hong et al., arXiv:2403.07691）把 SFT 和偏好合成一个目标、删掉参考模型；<strong>SimPO</strong>（Meng et al., arXiv:2405.14734）用序列平均对数概率（长度归一）+ 目标奖励差 γ、也删掉参考模型。第 40 课展开 IPO / KTO / CPO / ORPO / SimPO，DPOP 只在本卡提及。</div>
-      <div class="content-section"><p>上一张卡片列了三条缺陷。好消息是：<strong>每条缺陷都有变体针对，但并不是一个变体正好补一条。</strong></p><p>可以把这<strong>类比</strong>成修车：DPO 是一辆「够用但有几处小毛病」的车——换减震（IPO 让 β 重新起作用）、加护栏（DPOP 防 chosen 概率下跌）、拆备胎（CPO/ORPO/SimPO 删参考模型）；KTO 则换了一种燃料（单条好坏标签）。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>论文摘要自己写了两个限制："our suite of features is incomplete, and we lack rigorous methods for evaluating whether our features faithfully capture model computations." 也就是说：SAE 给的是<strong>特征清单</strong>，不是<strong>因果回路</strong>。痛点是：看到「找到了欺骗特征」就以为「理解了欺骗是怎么产生的」，中间还差一整层。</div>
+      <div class="content-section"><p>上一张把特征用在引导上；这一张问：<strong>能引导，为什么还不能说「懂了」？</strong></p><p><strong>因为</strong>「这个特征参与了这个行为」与「这个特征是行为的充分原因」不是一回事。<strong>所以</strong>要证明因果，必须做干预：关掉它、看输出是否按预期改变，还要排除别的通路补偿。<strong>就像</strong>查电路：灯亮着不等于这根线是电源，得把它拔了再试。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 变体 × 补的缺陷对照表</div>
-        <div class="step"><div class="step-title">Step 1：每个变体砍/补了 DPO 的哪一项</div>
-          <table><tr><th>变体</th><th>arXiv</th><th>针对的问题</th><th>做法</th></tr><tr><td>IPO</td><td>2310.12036</td><td>偏好近乎确定时 KL 正则失效（β 挡不住、过拟合）</td><td>平方损失，log-ratio 差停在有限目标</td></tr><tr><td>DPOP</td><td>2402.13228</td><td>chosen 概率下降</td><td>加惩罚 λ·max(0, log(π_ref(y_w)/π_θ(y_w)))</td></tr><tr><td>KTO</td><td>2402.01306</td><td>没有成对数据（数据形态，不在 Card 5 三条里）</td><td>只看单个好坏（前景理论效用，KL 作参考点）</td></tr><tr><td>CPO</td><td>2401.08417</td><td>参考模型带来的显存翻倍、速度变慢</td><td>删 π_ref + 正例 NLL（行为克隆正则）</td></tr><tr><td>ORPO</td><td>2403.07691</td><td>仍需参考模型</td><td>SFT+偏好合并（odds ratio），删 π_ref</td></tr><tr><td>SimPO</td><td>2405.14734</td><td>参考模型；隐式奖励与生成时的似然不一致</td><td>序列平均对数概率 + 目标奖励差 γ，删 π_ref</td></tr></table>
+        <div class="label">🧮 第六笔账：从特征到因果差几层</div>
+        <div class="step"><div class="step-title">Step 1：三层证据</div>
+          <table><tr><th>层级</th><th>要证明什么</th><th>方法</th></tr><tr><td>存在</td><td>这个特征会亮</td><td>看激活</td></tr><tr><td>可解释</td><td>它对应一个概念</td><td>看触发样本</td></tr><tr><td><strong>因果</strong></td><td>它导致这个输出</td><td>干预实验</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：前两层只能说明「相关」，第三层才说明「导致」。大多数「找到了 X 特征」的报道停在前两层。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：驻留模型数变化</div>
-          <table><tr><th>方法</th><th>驻留模型数</th><th>驻留哪些</th></tr><tr><td>DPO / IPO / DPOP</td><td>2（预计算参考 log-prob 时训练中 1）</td><td>策略 + 参考</td></tr><tr><td>CPO / ORPO / SimPO</td><td>1</td><td>仅策略</td></tr></table>
-          <div class="step-desc">一条主线：每个变体都回答「DPO 还差什么」——<strong>下一课逐个展开它们的损失和数字。</strong></div>
+        <div class="step"><div class="step-title">Step 2：干预要排除替代通路</div>
+          <table><tr><th>操作</th><th>观察</th><th>结论强度</th></tr><tr><td>把特征置零</td><td>输出没变</td><td>可能有替代通路</td></tr><tr><td>把特征置零</td><td>输出按预期变</td><td>有因果证据</td></tr><tr><td>把特征放大</td><td>输出反向验证</td><td>更强</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：单个方向置零后没变化，不代表它不重要——模型可能用另一条路补偿。所以「没效果」也要如实记录。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 3：34M 特征里，验证了多少</div>
+          <table><tr><th>项</th><th>数值</th></tr><tr><td>最大档特征数</td><td>34,000,000</td></tr><tr><td>每 token 活跃</td><td>&lt; 300</td></tr><tr><td>逐个做干预的成本</td><td>每特征至少 1 组实验</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：34M 个特征逐个干预不现实，所以论文用的是「抽样 + 代表性案例」（推断：摘要未描述抽样流程）；这也解释了摘要为什么说 suite is incomplete。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 4：什么时候可以下结论</div>
+          <table><tr><th>条件</th><th>是否足够</th></tr><tr><td>特征可命名</td><td>不够</td></tr><tr><td>特征可引导</td><td>接近，但仍可能绕过</td></tr><tr><td>干预 + 反事实 + 排除替代</td><td><strong>可以下因果结论</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：三件齐备才叫「理解了这个回路」；缺一件，只能说「找到了一个相关特征」。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 关键认知</div><p>DPO 三条缺陷各有变体针对：IPO 治 β 失效、DPOP 治 chosen 概率下降（CPO/ORPO 的 chosen NLL 项也有抑制作用）、CPO/ORPO/SimPO 删参考模型；KTO 另把数据放宽到单条好坏标签。没有变体 → 只能靠调 β、盯 chosen 概率硬扛。<strong>下一课（第 40 课）逐个拆 IPO/KTO/CPO/ORPO/SimPO 的损失到底长什么样、数字怎么算。</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 关键认知</div><p>有边界意识 → 把 SAE 当「特征清单 + 引导工具」，因果结论另做干预；没有 → 把「找到欺骗特征」当成「解释了欺骗」，在安全评估里过度自信。下一课把 36–39 四课的判据收成一张清单：看到「颠覆 Transformer」的论文，先核哪三件事。</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','39-6')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','39-6')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-39-6" class="llm-section"><button class="llm-btn" onclick="startChat('39-6')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-6"><div class="chat-toolbar"><button onclick="copyChat('39-6')">📋 复制对话</button><button onclick="clearChat('39-6')">🗑 清空</button><button onclick="stopLLM('39-6')" id="stop-btn-39-6" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-6')" id="regen-btn-39-6" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-6"><div class="role-label">AI 助教</div><div class="msg-content">👋 对变体族有疑问？比如"我该优先看哪个变体？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="39-6" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-6')}" rows="1" placeholder="例如：这些变体哪个最常用？"></textarea><button onclick="sendLLM('39-6')">发送</button></div></div></div>
+      <div id="tab-ai-39-6" class="llm-section"><button class="llm-btn" onclick="startChat('39-6')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="39-6"><div class="chat-toolbar"><button onclick="copyChat('39-6')">📋 复制对话</button><button onclick="clearChat('39-6')">🗑 清空</button><button onclick="stopLLM('39-6')" id="stop-btn-39-6" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('39-6')" id="regenerate-btn-39-6" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="39-6"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「边界在哪」有疑问？比如「为什么可解释还不算因果」「干预怎么做」？<br><br>我用存在/可解释/因果三层证据帮你分。</div></div><div class="chat-input-row"><textarea data-input="39-6" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('39-6')}" rows="1" placeholder="例如：找到了一个特征，能说理解模型了吗？"></textarea><button onclick="sendLLM('39-6')">发送</button></div></div></div>
       <div id="tab-qna-39-6" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('39-6')">🔄 换一批</button></div><div class="qna-list" data-qna="39-6"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <div class="footer-nav">
-    <p style="font-size:14px;">第 39 课完成 · 下一课：第 40 课「DPO 变体族」</p>
-    <a href="lesson-40.html">进入第 40 课：DPO 变体族 →</a>　·　<a href="lesson-38.html">← 上一课：RLHF 与 PPO</a>
+    <p style="font-size:14px;">第 39 课完成 · 第六部分「前沿拓展」第五课</p>
+    <a href="lesson-38.html">← 上一课：模型合并</a>
+    <a href="lesson-40.html">下一课：前沿判读 →</a>
   </div></div>
 </div>
 
@@ -615,7 +666,7 @@
 
 
 
-<script>window.__SITE__={"lesson":39,"pages":{"1":"./","2":"lesson-2.html","3":"lesson-3.html","4":"lesson-4.html","5":"lesson-5.html","6":"lesson-6.html","7":"lesson-7.html","8":"lesson-8.html","9":"lesson-9.html","10":"lesson-10.html","11":"lesson-11.html","12":"lesson-12.html","13":"lesson-13.html","14":"lesson-14.html","15":"lesson-15.html","16":"lesson-16.html","17":"lesson-17.html","18":"lesson-18.html","19":"lesson-19.html","20":"lesson-20.html","21":"lesson-21.html","22":"lesson-22.html","23":"lesson-23.html","24":"lesson-24.html","25":"lesson-25.html","26":"lesson-26.html","27":"lesson-27.html","28":"lesson-28.html","29":"lesson-29.html","30":"lesson-30.html","31":"lesson-31.html","32":"lesson-32.html","33":"lesson-33.html","34":"lesson-34.html","35":"lesson-35.html","36":"lesson-36.html","37":"lesson-37.html","38":"lesson-38.html","39":"lesson-39.html","40":"lesson-40.html","41":"lesson-41.html","42":"lesson-42.html","43":"lesson-43.html","44":"lesson-44.html","45":"lesson-45.html","46":"lesson-46.html","47":"lesson-47.html","48":"lesson-48.html","49":"lesson-49.html","50":"lesson-50.html","51":"lesson-51.html","52":"lesson-52.html","53":"lesson-53.html","54":"lesson-54.html","55":"lesson-55.html","56":"lesson-56.html","57":"lesson-57.html","58":"lesson-58.html","59":"lesson-59.html","60":"lesson-60.html"},"index":"search-index.90b83ba6.json","sem":{"vec":"sem-index.90a8e496.bin","api":"https://tutor.taleverse.cn/s"}};window.__SITE__.lessons={};window.__SITE__.lessons[39]=document.getElementById('lesson-container').innerHTML;</script>
-<script src="site.91316d47.js"></script>
+<script>window.__SITE__={"lesson":39,"pages":{"1":"./","2":"lesson-2.html","3":"lesson-3.html","4":"lesson-4.html","5":"lesson-5.html","6":"lesson-6.html","7":"lesson-7.html","8":"lesson-8.html","9":"lesson-9.html","10":"lesson-10.html","11":"lesson-11.html","12":"lesson-12.html","13":"lesson-13.html","14":"lesson-14.html","15":"lesson-15.html","16":"lesson-16.html","17":"lesson-17.html","18":"lesson-18.html","19":"lesson-19.html","20":"lesson-20.html","21":"lesson-21.html","22":"lesson-22.html","23":"lesson-23.html","24":"lesson-24.html","25":"lesson-25.html","26":"lesson-26.html","27":"lesson-27.html","28":"lesson-28.html","29":"lesson-29.html","30":"lesson-30.html","31":"lesson-31.html","32":"lesson-32.html","33":"lesson-33.html","34":"lesson-34.html","35":"lesson-35.html","36":"lesson-36.html","37":"lesson-37.html","38":"lesson-38.html","39":"lesson-39.html","40":"lesson-40.html","41":"lesson-41.html","42":"lesson-42.html","43":"lesson-43.html","44":"lesson-44.html","45":"lesson-45.html","46":"lesson-46.html","47":"lesson-47.html","48":"lesson-48.html","49":"lesson-49.html","50":"lesson-50.html","51":"lesson-51.html","52":"lesson-52.html","53":"lesson-53.html","54":"lesson-54.html","55":"lesson-55.html","56":"lesson-56.html","57":"lesson-57.html","58":"lesson-58.html","59":"lesson-59.html","60":"lesson-60.html","61":"lesson-61.html","62":"lesson-62.html","63":"lesson-63.html","64":"lesson-64.html","65":"lesson-65.html"},"index":"search-index.e982988d.json","sem":{"vec":"sem-index.b992e5e1.bin","api":"https://tutor.taleverse.cn/s"}};window.__SITE__.lessons={};window.__SITE__.lessons[39]=document.getElementById('lesson-container').innerHTML;</script>
+<script src="site.7019c3c6.js"></script>
 </body>
 </html>

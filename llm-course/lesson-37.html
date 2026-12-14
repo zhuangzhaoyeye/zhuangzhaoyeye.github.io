@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第 37 课：奖励模型｜第一性原理大模型课程</title>
-<meta name="description" content="奖励模型。RLHF（基于人类反馈的强化学习）的在线强化学习每轮都要给策略新生成、人类没标过的回答打分，靠的就是奖励模型。这一课走一条因果链：为什么需要它 → 怎么训（Bradley-Terry 把排序变成分数）→ 奖励打在哪个位置（结果 vs 过程）→ 它自己会学坏（reward hacking…">
-<meta name="keywords" content="奖励模型,大模型课程,LLM 教程,算法工程师,推荐算法转大模型">
+<title>第 37 课：状态空间模型｜第一性原理大模型课程</title>
+<meta name="description" content="状态空间模型。上一课用「并行解码」换掉了串行步数，但每一步仍要让所有位置两两比较。这一课换一个方向：能不能不比较，只边读边记？状态空间模型（state space model，SSM）把 8,192 个位置压进一个固定大小的状态，代价从 L² 降到 L。我们沿着「L² 有多贵 → 怎么只维护一个摘…">
+<meta name="keywords" content="状态空间模型,大模型课程,LLM 教程,算法工程师,推荐算法转大模型">
 <meta name="author" content="zhuangzhaoyeye">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://zhuangzhaoyeye.github.io/llm-course/lesson-37.html">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="第一性原理大模型课程">
-<meta property="og:title" content="第 37 课：奖励模型｜第一性原理大模型课程">
-<meta property="og:description" content="奖励模型。RLHF（基于人类反馈的强化学习）的在线强化学习每轮都要给策略新生成、人类没标过的回答打分，靠的就是奖励模型。这一课走一条因果链：为什么需要它 → 怎么训（Bradley-Terry 把排序变成分数）→ 奖励打在哪个位置（结果 vs 过程）→ 它自己会学坏（reward hacking…">
+<meta property="og:title" content="第 37 课：状态空间模型｜第一性原理大模型课程">
+<meta property="og:description" content="状态空间模型。上一课用「并行解码」换掉了串行步数，但每一步仍要让所有位置两两比较。这一课换一个方向：能不能不比较，只边读边记？状态空间模型（state space model，SSM）把 8,192 个位置压进一个固定大小的状态，代价从 L² 降到 L。我们沿着「L² 有多贵 → 怎么只维护一个摘…">
 <meta property="og:url" content="https://zhuangzhaoyeye.github.io/llm-course/lesson-37.html">
 <meta property="og:image" content="https://zhuangzhaoyeye.github.io/llm-course/og.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="第 37 课：奖励模型｜第一性原理大模型课程">
-<meta name="twitter:description" content="奖励模型。RLHF（基于人类反馈的强化学习）的在线强化学习每轮都要给策略新生成、人类没标过的回答打分，靠的就是奖励模型。这一课走一条因果链：为什么需要它 → 怎么训（Bradley-Terry 把排序变成分数）→ 奖励打在哪个位置（结果 vs 过程）→ 它自己会学坏（reward hacking…">
+<meta name="twitter:title" content="第 37 课：状态空间模型｜第一性原理大模型课程">
+<meta name="twitter:description" content="状态空间模型。上一课用「并行解码」换掉了串行步数，但每一步仍要让所有位置两两比较。这一课换一个方向：能不能不比较，只边读边记？状态空间模型（state space model，SSM）把 8,192 个位置压进一个固定大小的状态，代价从 L² 降到 L。我们沿着「L² 有多贵 → 怎么只维护一个摘…">
 <meta name="twitter:image" content="https://zhuangzhaoyeye.github.io/llm-course/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"第 37 课：奖励模型","description":"奖励模型。RLHF（基于人类反馈的强化学习）的在线强化学习每轮都要给策略新生成、人类没标过的回答打分，靠的就是奖励模型。这一课走一条因果链：为什么需要它 → 怎么训（Bradley-Terry 把排序变成分数）→ 奖励打在哪个位置（结果 vs 过程）→ 它自己会学坏（reward hacking…","inLanguage":"zh-CN","url":"https://zhuangzhaoyeye.github.io/llm-course/lesson-37.html","position":37,"isAccessibleForFree":true,"provider":{"@type":"Person","name":"zhuangzhaoyeye","url":"https://github.com/zhuangzhaoyeye"},"isPartOf":{"@type":"Course","name":"第一性原理大模型课程","url":"https://zhuangzhaoyeye.github.io/llm-course/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"第 37 课：状态空间模型","description":"状态空间模型。上一课用「并行解码」换掉了串行步数，但每一步仍要让所有位置两两比较。这一课换一个方向：能不能不比较，只边读边记？状态空间模型（state space model，SSM）把 8,192 个位置压进一个固定大小的状态，代价从 L² 降到 L。我们沿着「L² 有多贵 → 怎么只维护一个摘…","inLanguage":"zh-CN","url":"https://zhuangzhaoyeye.github.io/llm-course/lesson-37.html","position":37,"isAccessibleForFree":true,"provider":{"@type":"Person","name":"zhuangzhaoyeye","url":"https://github.com/zhuangzhaoyeye"},"isPartOf":{"@type":"Course","name":"第一性原理大模型课程","url":"https://zhuangzhaoyeye.github.io/llm-course/"}}</script>
 <link rel="stylesheet" href="site.33b0e8da.css">
 <noscript><style>.card-a{display:block!important}.tab-bar,.llm-section,.qna-section{display:none!important}</style></noscript>
 </head>
@@ -233,6 +233,26 @@
         <span class="nav-num">1</span>
         <span class="nav-title">第 35 课：决策模型</span>
       </a>
+      <a class="nav-item" href="lesson-36.html" data-lesson="36">
+        <span class="nav-num">2</span>
+        <span class="nav-title">第 36 课：扩散语言模型</span>
+      </a>
+      <a class="nav-item active" href="lesson-37.html" data-lesson="37">
+        <span class="nav-num">3</span>
+        <span class="nav-title">第 37 课：状态空间模型</span>
+      </a>
+      <a class="nav-item" href="lesson-38.html" data-lesson="38">
+        <span class="nav-num">4</span>
+        <span class="nav-title">第 38 课：模型合并</span>
+      </a>
+      <a class="nav-item" href="lesson-39.html" data-lesson="39">
+        <span class="nav-num">5</span>
+        <span class="nav-title">第 39 课：机制可解释性</span>
+      </a>
+      <a class="nav-item" href="lesson-40.html" data-lesson="40">
+        <span class="nav-num">6</span>
+        <span class="nav-title">第 40 课：前沿判读</span>
+      </a>
     </div>
   </div>
   <div class="nav-group">
@@ -241,37 +261,37 @@
       第七部分 · 后训练范式
     </div>
     <div class="nav-group-items">
-      <a class="nav-item" href="lesson-36.html" data-lesson="36">
-        <span class="nav-num">1</span>
-        <span class="nav-title">第 36 课：后训练范式地图</span>
-      </a>
-      <a class="nav-item active" href="lesson-37.html" data-lesson="37">
-        <span class="nav-num">2</span>
-        <span class="nav-title">第 37 课：奖励模型</span>
-      </a>
-      <a class="nav-item" href="lesson-38.html" data-lesson="38">
-        <span class="nav-num">3</span>
-        <span class="nav-title">第 38 课：RLHF 与 PPO</span>
-      </a>
-      <a class="nav-item" href="lesson-39.html" data-lesson="39">
-        <span class="nav-num">4</span>
-        <span class="nav-title">第 39 课：DPO</span>
-      </a>
-      <a class="nav-item" href="lesson-40.html" data-lesson="40">
-        <span class="nav-num">5</span>
-        <span class="nav-title">第 40 课：DPO 变体族</span>
-      </a>
       <a class="nav-item" href="lesson-41.html" data-lesson="41">
-        <span class="nav-num">6</span>
-        <span class="nav-title">第 41 课：在线与无参考优化</span>
+        <span class="nav-num">1</span>
+        <span class="nav-title">第 41 课：后训练范式地图</span>
       </a>
       <a class="nav-item" href="lesson-42.html" data-lesson="42">
-        <span class="nav-num">7</span>
-        <span class="nav-title">第 42 课：推理强化</span>
+        <span class="nav-num">2</span>
+        <span class="nav-title">第 42 课：奖励模型</span>
       </a>
       <a class="nav-item" href="lesson-43.html" data-lesson="43">
+        <span class="nav-num">3</span>
+        <span class="nav-title">第 43 课：RLHF 与 PPO</span>
+      </a>
+      <a class="nav-item" href="lesson-44.html" data-lesson="44">
+        <span class="nav-num">4</span>
+        <span class="nav-title">第 44 课：DPO</span>
+      </a>
+      <a class="nav-item" href="lesson-45.html" data-lesson="45">
+        <span class="nav-num">5</span>
+        <span class="nav-title">第 45 课：DPO 变体族</span>
+      </a>
+      <a class="nav-item" href="lesson-46.html" data-lesson="46">
+        <span class="nav-num">6</span>
+        <span class="nav-title">第 46 课：在线与无参考优化</span>
+      </a>
+      <a class="nav-item" href="lesson-47.html" data-lesson="47">
+        <span class="nav-num">7</span>
+        <span class="nav-title">第 47 课：推理强化</span>
+      </a>
+      <a class="nav-item" href="lesson-48.html" data-lesson="48">
         <span class="nav-num">8</span>
-        <span class="nav-title">第 43 课：前沿收口与选型判据</span>
+        <span class="nav-title">第 48 课：前沿收口与选型判据</span>
       </a>
     </div>
   </div>
@@ -281,25 +301,25 @@
       第八部分 · Agent 工程范式
     </div>
     <div class="nav-group-items">
-      <a class="nav-item" href="lesson-44.html" data-lesson="44">
+      <a class="nav-item" href="lesson-49.html" data-lesson="49">
         <span class="nav-num">1</span>
-        <span class="nav-title">第 44 课：Harness 运行时</span>
+        <span class="nav-title">第 49 课：Harness 运行时</span>
       </a>
-      <a class="nav-item" href="lesson-45.html" data-lesson="45">
+      <a class="nav-item" href="lesson-50.html" data-lesson="50">
         <span class="nav-num">2</span>
-        <span class="nav-title">第 45 课：Rule 规则</span>
+        <span class="nav-title">第 50 课：Rule 规则</span>
       </a>
-      <a class="nav-item" href="lesson-46.html" data-lesson="46">
+      <a class="nav-item" href="lesson-51.html" data-lesson="51">
         <span class="nav-num">3</span>
-        <span class="nav-title">第 46 课：Skill 技能</span>
+        <span class="nav-title">第 51 课：Skill 技能</span>
       </a>
-      <a class="nav-item" href="lesson-47.html" data-lesson="47">
+      <a class="nav-item" href="lesson-52.html" data-lesson="52">
         <span class="nav-num">4</span>
-        <span class="nav-title">第 47 课：标准生态</span>
+        <span class="nav-title">第 52 课：标准生态</span>
       </a>
-      <a class="nav-item" href="lesson-48.html" data-lesson="48">
+      <a class="nav-item" href="lesson-53.html" data-lesson="53">
         <span class="nav-num">5</span>
-        <span class="nav-title">第 48 课：四种设计哲学与选型</span>
+        <span class="nav-title">第 53 课：四种设计哲学与选型</span>
       </a>
     </div>
   </div>
@@ -309,29 +329,29 @@
       第九部分 · 多模态与长上下文
     </div>
     <div class="nav-group-items">
-      <a class="nav-item" href="lesson-49.html" data-lesson="49">
-        <span class="nav-num">1</span>
-        <span class="nav-title">第 49 课：多模态为什么难</span>
-      </a>
-      <a class="nav-item" href="lesson-50.html" data-lesson="50">
-        <span class="nav-num">2</span>
-        <span class="nav-title">第 50 课：图怎么变成 token</span>
-      </a>
-      <a class="nav-item" href="lesson-51.html" data-lesson="51">
-        <span class="nav-num">3</span>
-        <span class="nav-title">第 51 课：VLM 怎么组装</span>
-      </a>
-      <a class="nav-item" href="lesson-52.html" data-lesson="52">
-        <span class="nav-num">4</span>
-        <span class="nav-title">第 52 课：长上下文为什么难</span>
-      </a>
-      <a class="nav-item" href="lesson-53.html" data-lesson="53">
-        <span class="nav-num">5</span>
-        <span class="nav-title">第 53 课：长上下文怎么跑得动</span>
-      </a>
       <a class="nav-item" href="lesson-54.html" data-lesson="54">
+        <span class="nav-num">1</span>
+        <span class="nav-title">第 54 课：多模态为什么难</span>
+      </a>
+      <a class="nav-item" href="lesson-55.html" data-lesson="55">
+        <span class="nav-num">2</span>
+        <span class="nav-title">第 55 课：图怎么变成 token</span>
+      </a>
+      <a class="nav-item" href="lesson-56.html" data-lesson="56">
+        <span class="nav-num">3</span>
+        <span class="nav-title">第 56 课：VLM 怎么组装</span>
+      </a>
+      <a class="nav-item" href="lesson-57.html" data-lesson="57">
+        <span class="nav-num">4</span>
+        <span class="nav-title">第 57 课：长上下文为什么难</span>
+      </a>
+      <a class="nav-item" href="lesson-58.html" data-lesson="58">
+        <span class="nav-num">5</span>
+        <span class="nav-title">第 58 课：长上下文怎么跑得动</span>
+      </a>
+      <a class="nav-item" href="lesson-59.html" data-lesson="59">
         <span class="nav-num">6</span>
-        <span class="nav-title">第 54 课：怎么组合与选型</span>
+        <span class="nav-title">第 59 课：怎么组合与选型</span>
       </a>
     </div>
   </div>
@@ -341,29 +361,29 @@
       第十部分 · 生产系统与产品化
     </div>
     <div class="nav-group-items">
-      <a class="nav-item" href="lesson-55.html" data-lesson="55">
-        <span class="nav-num">1</span>
-        <span class="nav-title">第 55 课：服务层与容量估算</span>
-      </a>
-      <a class="nav-item" href="lesson-56.html" data-lesson="56">
-        <span class="nav-num">2</span>
-        <span class="nav-title">第 56 课：三层缓存</span>
-      </a>
-      <a class="nav-item" href="lesson-57.html" data-lesson="57">
-        <span class="nav-num">3</span>
-        <span class="nav-title">第 57 课：路由与网关</span>
-      </a>
-      <a class="nav-item" href="lesson-58.html" data-lesson="58">
-        <span class="nav-num">4</span>
-        <span class="nav-title">第 58 课：两道闸</span>
-      </a>
-      <a class="nav-item" href="lesson-59.html" data-lesson="59">
-        <span class="nav-num">5</span>
-        <span class="nav-title">第 59 课：可观测与在线评测</span>
-      </a>
       <a class="nav-item" href="lesson-60.html" data-lesson="60">
+        <span class="nav-num">1</span>
+        <span class="nav-title">第 60 课：服务层与容量估算</span>
+      </a>
+      <a class="nav-item" href="lesson-61.html" data-lesson="61">
+        <span class="nav-num">2</span>
+        <span class="nav-title">第 61 课：三层缓存</span>
+      </a>
+      <a class="nav-item" href="lesson-62.html" data-lesson="62">
+        <span class="nav-num">3</span>
+        <span class="nav-title">第 62 课：路由与网关</span>
+      </a>
+      <a class="nav-item" href="lesson-63.html" data-lesson="63">
+        <span class="nav-num">4</span>
+        <span class="nav-title">第 63 课：两道闸</span>
+      </a>
+      <a class="nav-item" href="lesson-64.html" data-lesson="64">
+        <span class="nav-num">5</span>
+        <span class="nav-title">第 64 课：可观测与在线评测</span>
+      </a>
+      <a class="nav-item" href="lesson-65.html" data-lesson="65">
         <span class="nav-num">6</span>
-        <span class="nav-title">第 60 课：成本与单位经济学</span>
+        <span class="nav-title">第 65 课：成本与单位经济学</span>
       </a>
     </div>
   </div>
@@ -411,7 +431,7 @@
   <div class="header-left">
     <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="收起/展开侧边栏">☰</button>
     <span class="lesson-badge" id="headerBadge">第 37 课</span>
-    <h1 id="headerTitle">奖励模型</h1>
+    <h1 id="headerTitle">状态空间模型</h1>
   </div>
   <div class="header-right">
     <span class="progress-text" id="progressText">0 / 6 卡片已完成</span>
@@ -425,176 +445,214 @@
 
 
   <div class="lesson-intro">
-    <h2>第 37 课：奖励模型</h2>
-    <p class="subtitle">RLHF（基于人类反馈的强化学习）的在线强化学习每轮都要给策略新生成、人类没标过的回答打分，靠的就是奖励模型。这一课走一条因果链：为什么需要它 → 怎么训（Bradley-Terry 把排序变成分数）→ 奖励打在哪个位置（结果 vs 过程）→ 它自己会学坏（reward hacking / Goodhart 过优化）→ 怎么让它可靠（ensemble / 定期重训 / RLAIF）→ 训练时为什么还要 KL 惩罚（引出 PPO，即近端策略优化）。</p>
+    <h2>第 37 课：状态空间模型</h2>
+    <p class="subtitle">上一课用「并行解码」换掉了串行步数，但每一步仍要让所有位置两两比较。这一课换一个方向：<strong>能不能不比较，只边读边记？</strong>状态空间模型（state space model，SSM）把 8,192 个位置压进一个固定大小的状态，代价从 L² 降到 L。我们沿着「L² 有多贵 → 怎么只维护一个摘要 → 普通 RNN 为什么会忘 → 线性要付什么代价 → Mamba 实测多快 → 该全换还是混着用」推完。</p>
 
     <div class="lesson-goal">
       <div class="goal-label">🎯 学完这 6 步你将能够：</div>
-      <div class="goal-text">① 说清在线 RL 为什么需要一台能给新回答打分的奖励模型（以及 DPO（直接偏好优化）为什么可以不要它）<br>② 用 Bradley-Terry 把一次排序翻译成两个分数<br>③ 说清 ORM/PRM、reward hacking、KL 惩罚各自防的是什么</div>
+      <div class="goal-text">① 算出 L² 与 L 的差距（8,192 个 token 是 6,710 万次对 1,050 万次）<br>② 说清「选择性」解决了普通 RNN 的什么病，又新增了什么成本<br>③ 判断哪些任务不该换成 SSM，并解释为什么实际架构多为混合层</div>
     </div>
 
     <div class="roadmap">
-      <div class="roadmap-title">🗺 本节推理链（6 步：从"为什么需要它"到"训练时为什么还要刹车"）</div>
+      <div class="roadmap-title">🗺 本节推理链（6 步逻辑递进：从「L² 太贵」到「按层混合」）</div>
       <div class="roadmap-flow">
-        <div class="roadmap-node"><span class="rn-num">1</span><span class="rn-text">成对比较本身能写成可求导的损失（DPO 就直接这么训策略），<strong>但</strong> RLHF 的在线 RL 每轮都要给策略新生成、人类没标过的回答打分，<strong>于是</strong>需要一台把有限人类比较泛化到新回答上的打分机器——奖励模型（reward model）。</span></div>
+        <div class="roadmap-node"><span class="rn-num">1</span><span class="rn-text">要处理一条 8,192 个 <b>token</b> 的长序列，<b>attention</b> 让每个位置与每个位置比一次，总量是 8,192² = 6,710 万次——<strong>这就要求</strong>先看清这个平方是怎么来的。<b class="rn-key">注意力的代价是 L²</b>。</span></div>
         <div class="roadmap-arrow">↓</div>
-        <div class="roadmap-node"><span class="rn-num">2</span><span class="rn-text">要训练这台机器，<strong>因此</strong>引入 Bradley-Terry：P(A 胜 B)=σ(r_A−r_B)，<strong>因为</strong>人类只给了排序、没给分值，只能用「分数差越大、胜率越高」这个关系反推出分数。</span></div>
+        <div class="roadmap-node"><span class="rn-num">2</span><span class="rn-text">既然「<b>注意力的代价是 L²</b>」，<strong>这就要求</strong>换一种读法：边读边把历史压进一个固定大小的状态（<b>hidden state</b>，隐藏状态），每步只更新 16 个数，总代价变成 O(L)。<b class="rn-key">改成维护一个状态</b>。</span></div>
         <div class="roadmap-arrow">↓</div>
-        <div class="roadmap-node"><span class="rn-num">3</span><span class="rn-text">分数打在哪里，<strong>所以</strong>分成 ORM（结果奖励，稀疏）与 PRM（过程奖励，密集）——<strong>因为</strong>只看最终答案定位不了错误，逐行看步骤才能定位却更贵。</span></div>
+        <div class="roadmap-node"><span class="rn-num">3</span><span class="rn-text">既然「<b>改成维护一个状态</b>」，普通 RNN 的固定状态会遗忘——<strong>于是</strong>要把读写门控改成随输入变化（selective 机制），由当前 <b>token</b> 自己决定记什么、忘什么。<b class="rn-key">让门控随输入变化</b>。</span></div>
         <div class="roadmap-arrow">↓</div>
-        <div class="roadmap-node"><span class="rn-num">4</span><span class="rn-text">RM 自己也是学出来的、会学偏，<strong>因此</strong>最大化一个有偏的分数就会 reward hacking——<strong>因为</strong>指标一旦变成目标就不再是好指标（Goodhart）。</span></div>
+        <div class="roadmap-node"><span class="rn-num">4</span><span class="rn-text">既然「<b>让门控随输入变化</b>」，状态容量仍是硬上限：8,192 个 token 压进 16 个数（512×），要精确找回第 3,000 个词的信号，衰减后只剩约 2.2×10⁻²³——<strong>所以</strong>线性的代价是精确检索变弱。<b class="rn-key">状态容量是硬上限</b>。</span></div>
         <div class="roadmap-arrow">↓</div>
-        <div class="roadmap-node"><span class="rn-num">5</span><span class="rn-text">既然单个 RM 不可靠，<strong>于是</strong>用 ensemble / 定期重训 / RLAIF 三种手段各治一种「不可靠」——<strong>因为</strong>单模型随机误差、分布漂移、标注昂贵是三个不同的病（所有 RM 共有的系统性偏差，三种手段都只能缓解）。</span></div>
+        <div class="roadmap-node"><span class="rn-num">5</span><span class="rn-text">既然「<b>状态容量是硬上限</b>」，<strong>所以</strong>快多少只能看实测：Mamba 推理吞吐是 Transformer 的 5×（每个 <b>token</b> 更快），Mamba-3B 匹敌两倍大的 Transformer（arXiv:2312.00752）。<b class="rn-key">实测吞吐 5×</b>。</span></div>
         <div class="roadmap-arrow">↓</div>
-        <div class="roadmap-node"><span class="rn-num">6</span><span class="rn-text"><strong>【支链 · 引出下一课】</strong>数据侧手段之外，训练时还要一道护栏：KL 惩罚（奖励 − β·KL），<strong>因此</strong>「方向盘 + 刹车」装到一起的具体算法就是下一课的 PPO（近端策略优化）。</span></div>
+        <div class="roadmap-node"><span class="rn-num">6</span><span class="rn-text">既然「<b>实测吞吐 5×</b>」，但精确检索弱，<strong>所以</strong>多数架构按层混合：每 4 层留 1 层 <b>attention</b>，总成本降到约 2.7 分之一，同时保住部分精确检索。<b class="rn-key">按层混合</b>。</span></div>
       </div>
     </div>
 
-    <div class="meta-tags"><span class="meta-tag">Reward Model</span><span class="meta-tag">Bradley-Terry</span><span class="meta-tag">ORM</span><span class="meta-tag">PRM</span><span class="meta-tag">Reward Hacking</span><span class="meta-tag">RLAIF</span></div>
+    <div class="meta-tags"><span class="meta-tag">状态空间模型</span><span class="meta-tag">选择性机制</span><span class="meta-tag">线性时间</span><span class="meta-tag">扫描算法</span><span class="meta-tag">长序列</span></div>
   </div>
 
   <!-- ============ CARD 1 ============ -->
   <div class="card" data-card="37-1">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">1</div><div class="card-q-content"><div class="card-q-text">人类只标了几万组「A 比 B 好」，PPO 训练时却要给策略每一轮新写出的回答打分——这个分数从哪来？</div><div class="card-q-hint">提示：先想人类能不能实时给海量新回答排序；再想有没有办法把已有的比较「推广」到没见过的回答上。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">1</div><div class="card-q-content"><div class="card-q-text">为什么注意力的代价随长度平方涨？</div><div class="card-q-hint">提示：数一数每个 token 要和多少个 token 比一次。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div><strong>奖励模型（Reward Model，RM）</strong>是 RLHF 三段式的中间一环：SFT（监督微调）模型生成多个回答 → 人类对同一提示的 4–9 个回答排序（拆成两两比较） → 训练 RM 把这个排序变成一个标量分数 → PPO 拿这个分数当奖励。这套流程来自 InstructGPT（Ouyang et al., arXiv:2203.02155, 2022），沿用 Christiano et al. 2017 与 Stiennon et al. 2020 的做法。InstructGPT 要解决的痛点是：语言模型「预测下一个词」的目标与「遵循用户意图」不一致；而 PPO 在线训练时会不断产生人类没见过的新回答，需要有东西实时给它们打分。</div>
-      <div class="content-section"><p>第 36 课我们看到：比较信号本身就能写成可求导的 Bradley-Terry 损失，DPO（第 39 课）就直接拿它训策略。<strong>但 RLHF 走的是在线 RL：策略每一轮都会写出新回答，这些回答人类从没标过——奖励模型就是把有限的人工比较结果泛化到新回答上的那台打分机器。</strong></p><p>可以把这<strong>类比</strong>成培养一位阅卷老师：先拿几万组「这篇比那篇好」教会他评分标准，之后学生每交一篇新作文，他都能当场给分，不用再请原来的评委。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>自注意力的每个位置都要和全部位置算一次相关性。Transformer 原论文（Vaswani 等，2017，arXiv:1706.03762）用 Q·K<sup>T</sup> 一次算完所有位置对，这个矩阵的大小就是 L×L。痛点是：L 从 8,192 涨到 16,384 时，这块计算不是翻倍，而是四倍。</div>
+      <div class="content-section"><p>这是整课的第一问：<strong>平方到底贵在哪？</strong></p><p><strong>因为</strong>注意力要先算一张「谁和谁有多像」的表，行数是 L、列数也是 L。<strong>就像</strong>给 8,192 个人两两握手：人数翻倍，握手次数不是翻倍，而是四倍。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 为什么在线 RL 需要一台奖励模型</div>
-        <div class="step"><div class="step-title">Step 1：在线 RL 要打多少次分（InstructGPT 实际规模）</div>
-          <table><tr><th>量</th><th>数值</th><th>来源</th></tr><tr><td>RM 训练用的提示</td><td>约 33k 个，每个 K=4~9 个回答排序</td><td>InstructGPT §3</td></tr><tr><td>每个提示拆出的两两比较</td><td>C(4,2)=6 ~ C(9,2)=36 对</td><td>由 K 推出</td></tr><tr><td>PPO 阶段要打分的新回答</td><td>256k 个 episode</td><td>InstructGPT 附录 C</td></tr></table>
-          <div class="step-desc">PPO 要给 256,000 个新回答打分，人类实时标不过来；RM 只需在约 33k 个提示的排序上训一次，之后每个新回答前向一次就有分。</div>
+        <div class="label">🧮 第一笔账：8,192 个 token 的注意力表</div>
+        <div class="step"><div class="step-title">Step 1：一张表有多少格</div>
+          <table><tr><th>序列长度 L</th><th>表的格数 L×L</th><th>相对 2,048</th></tr><tr><td>2,048</td><td>4,194,304</td><td>1×</td></tr><tr><td>8,192</td><td><strong>67,108,864</strong></td><td>16×</td></tr><tr><td>16,384</td><td>268,435,456</td><td>64×</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：2,048² = 4,194,304；8,192² = 67,108,864；16,384² = 268,435,456。长度翻 4 倍，格数翻 16 倍——这就是「平方」。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：两种用法对比（同样都从成对比较出发）</div>
-          <table><tr><th>做法</th><th>损失</th><th>要不要单独的 RM</th><th>能否给新回答打分</th></tr><tr><td>DPO：直接在偏好对上训策略</td><td>−log σ(β·log-ratio 差)</td><td>不要</td><td>不需要（不在线采样）</td></tr><tr><td>RLHF：先训 RM，再用 PPO 最大化 RM 分</td><td>−log σ(r_A − r_B)，如差 1.0 时 −log 0.73 ≈ 0.31</td><td>要</td><td>能（RM 前向一次）</td></tr></table>
-          <div class="step-desc">成对比较对参数完全可导，「直接拿排序训策略」是做得到的。<strong>RLHF 多出一台 RM，是因为它选了在线 RL：要给新回答打分、要把人工标注复用到海量样本上，还能拿 RM 做 best-of-N 挑选。</strong></div>
+        <div class="step"><div class="step-title">Step 2：长度翻倍，计算量正好四倍</div>
+          <table><tr><th>变化</th><th>算式</th><th>倍数</th></tr><tr><td>8,192 → 16,384</td><td>268,435,456 ÷ 67,108,864</td><td><strong>4×</strong></td></tr><tr><td>2,048 → 8,192</td><td>67,108,864 ÷ 4,194,304</td><td>16×</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：268,435,456÷67,108,864 = 4；67,108,864÷4,194,304 = 16。所以「上下文翻倍」在注意力这一层等于「算力翻四倍」。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 3：每个 token 平均要和多少 token 比</div>
+          <table><tr><th>口径</th><th>每个 token 的比较次数</th></tr><tr><td>全部（无因果掩码）</td><td>8,192</td></tr><tr><td>只看左侧（因果掩码，平均）</td><td>8,192÷2 = <strong>4,096</strong></td></tr><tr><td>只看最近 256 个</td><td>256</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：8,192÷2 = 4,096。因果掩码省掉一半，但仍然是「随长度线性增长的人均比较次数」，乘上 8,192 个 token 还是平方量级。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 留下什么问题</div><p>没有 RM → 在线 RL 的新回答没人打分，PPO 无从更新；有 RM → 几万组人工排序能复用到 25.6 万个新回答上。<strong>下一个问题：这一台 RM 具体怎么训练出来？</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 核心矛盾</div><p>有这张 L×L 表 → 每个位置能直接看到任何位置，检索精确；没有 → 就得不到「任意两点直连」。但表的格数是平方级的：8,192 个 token 就要 6,710 万格。下一张问：能不能不建这张表，只留一个摘要？</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','37-1')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','37-1')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-37-1" class="llm-section"><button class="llm-btn" onclick="startChat('37-1')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-1"><div class="chat-toolbar"><button onclick="copyChat('37-1')">📋 复制对话</button><button onclick="clearChat('37-1')">🗑 清空</button><button onclick="stopLLM('37-1')" id="stop-btn-37-1" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-1')" id="regen-btn-37-1" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-1"><div class="role-label">AI 助教</div><div class="msg-content">👋 对奖励模型的用途有疑问？比如"DPO 不要 RM，为什么 RLHF 要？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="37-1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-1')}" rows="1" placeholder="例如：RM 只训一次就够了吗？"></textarea><button onclick="sendLLM('37-1')">发送</button></div></div></div>
+      <div id="tab-ai-37-1" class="llm-section"><button class="llm-btn" onclick="startChat('37-1')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-1"><div class="chat-toolbar"><button onclick="copyChat('37-1')">📋 复制对话</button><button onclick="clearChat('37-1')">🗑 清空</button><button onclick="stopLLM('37-1')" id="stop-btn-37-1" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-1')" id="regenerate-btn-37-1" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-1"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「为什么是平方」有疑问？比如「KV Cache（存下已算过的 K/V）不是省了吗」「FlashAttention（分块算注意力）算不算解决」？<br><br>我按 8,192 个 token 把格数算给你看。</div></div><div class="chat-input-row"><textarea data-input="37-1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-1')}" rows="1" placeholder="例如：8,192 个 token 的注意力表有多大？"></textarea><button onclick="sendLLM('37-1')">发送</button></div></div></div>
       <div id="tab-qna-37-1" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('37-1')">🔄 换一批</button></div><div class="qna-list" data-qna="37-1"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <!-- ============ CARD 2 ============ -->
   <div class="card" data-card="37-2">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">2</div><div class="card-q-content"><div class="card-q-text">只有一堆「A 比 B 好」的排序，怎么训练出一个能给任意回答打分的模型？</div><div class="card-q-hint">提示：先想「A 胜出的概率」能不能用两个分数之差表示；分数差越大，A 的胜率该往哪边逼近。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">2</div><div class="card-q-content"><div class="card-q-text">能不能只维护一个「读到现在的摘要」？</div><div class="card-q-hint">提示：想 RNN——每读一个词，更新一次状态，状态大小固定。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div><strong>Bradley-Terry 模型</strong>（Bradley & Terry, 1952，统计排序领域）把成对比较建模成 P(A 胜 B) = σ(r_A − r_B)，其中 σ 是 sigmoid。InstructGPT 的 RM 正是用它当损失：RM 是一个 <strong>6B 参数</strong>模型、输出层换成标量投影（方法节写从 SFT 模型起步，附录 C.2 写最终 RM 初始化自在公开 NLP 数据集上微调过的 6B GPT-3，并称两种初始化结果相近），训练目标是让「人类偏好的那个回答」拿到更高分（Ouyang et al., arXiv:2203.02155）。</div>
-      <div class="content-section"><p>上一张卡片看到需要一台打分机器。现在看它怎么训练：<strong>给定人类排序，让 RM 输出的分数满足「好的高、差的低」。</strong></p><p>可以把这<strong>类比</strong>成国际象棋的 Elo 排名——用一堆胜负记录反推每个棋手的实力分；这里用「回答谁赢」反推每个回答的质量分 r。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>状态空间模型（state space model，SSM）用 h<sub>t</sub> = A·h<sub>t−1</sub> + B·x<sub>t</sub> 描述「边读边更新」：h 是隐藏状态（hidden state），A 决定旧信息留多少，B 决定新输入写多少。它来自控制论，S4（Gu 等，2021）把它带进序列建模，Mamba（Gu 与 Dao，2023，arXiv:2312.00752）做了关键改造。痛点是：状态大小固定，读多长的序列都不涨。</div>
+      <div class="content-section"><p>上一张算出注意力的表是 8,192×8,192；这一张问：<strong>不建表，只留一个摘要行不行？</strong></p><p><strong>因为</strong>只要能用一个固定向量概括「读到现在的内容」，每来一个 token 只更新这个向量，就不需要保存全部历史。<strong>就像</strong>读长篇小说时做读书笔记：不背原文，只维护一页「目前发生了什么」——书再长，笔记还是那一页。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 Bradley-Terry：一次排序如何变成两个分数</div>
-        <div class="step"><div class="step-title">Step 1：公式</div>
-          <table><tr><th>P(A 胜 B)</th><th>σ(r_A − r_B)</th><th>= 1 / (1 + e^(−(r_A−r_B)))</th></tr></table>
+        <div class="label">🧮 第二笔账：每个 token 只算 1,280 次乘加</div>
+        <div class="step"><div class="step-title">Step 1：一次状态更新要多少运算</div>
+          <table><tr><th>项</th><th>形状</th><th>乘加次数</th></tr><tr><td>A·h<sub>t−1</sub></td><td>16×16</td><td>256</td></tr><tr><td>B·x<sub>t</sub></td><td>16×64</td><td>1,024</td></tr><tr><td>合计</td><td>——</td><td><strong>1,280</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：16×16 = 256；16×64 = 1,024；256+1,024 = 1,280。状态维度取 16、输入维度取 64 是示意，只为把账算干净（真实模型大得多，但「与长度无关」这个性质不变）。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：分数差决定胜率</div>
-          <table><tr><th>r_A</th><th>r_B</th><th>差 r_A−r_B</th><th>σ(差) = P(A 胜)</th></tr><tr><td>2.0</td><td>1.0</td><td>1.0</td><td>0.73</td></tr><tr><td>2.5</td><td>1.0</td><td>1.5</td><td>0.82</td></tr><tr><td>1.0</td><td>2.0</td><td>−1.0</td><td>0.27</td></tr></table>
-          <div class="step-desc">差 1.0 → A 胜率 0.73；差 1.5 → 0.82；判反了（差 −1.0）→ 只剩 0.27。训练就是「最大化人类偏好那个回答的胜率」，损失 = −log P(胜)。</div>
+        <div class="step"><div class="step-title">Step 2：8,192 个 token 的总代价</div>
+          <table><tr><th>项</th><th>算式</th><th>结果</th></tr><tr><td>SSM 总乘加</td><td>1,280×8,192</td><td><strong>10,485,760</strong></td></tr><tr><td>注意力总格数</td><td>8,192²</td><td>67,108,864</td></tr><tr><td>比值</td><td>67,108,864÷10,485,760</td><td><strong>6.4×</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：1,280×8,192 = 10,485,760；67,108,864÷10,485,760 = 6.4。SSM 是「每个 token 固定 1,280 次」，注意力是「每个 token 与全序列比」。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 3：状态大小与序列长度脱钩</div>
+          <table><tr><th>序列长度</th><th>SSM 的状态大小</th><th>注意力的 KV 条目</th></tr><tr><td>1,024</td><td>16</td><td>1,024</td></tr><tr><td>8,192</td><td><strong>16</strong></td><td>8,192</td></tr><tr><td>65,536</td><td><strong>16</strong></td><td>65,536</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术无关的一条观察：SSM 的状态是 16 个数，读 8 倍长的序列还是 16 个数；注意力要留的条目与长度同增。这就是「线性时间」的来源。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 留下什么问题</div><p>排序 → 分数：人类偏好被蒸馏成一个可求导的标量。<strong>下一个问题：这个分数只能打在「最终答案」上吗？</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 核心矛盾</div><p>有固定状态 → 总代价 O(L)，8,192 个 token 比注意力省 6.4 倍，显存不随长度涨；没有 → 只能留着全部历史做两两比较。但「摘要」必然丢细节，而且普通 RNN 的 A 是固定的——下一张看这个固定的 A 为什么会遗忘。</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','37-2')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','37-2')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-37-2" class="llm-section"><button class="llm-btn" onclick="startChat('37-2')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-2"><div class="chat-toolbar"><button onclick="copyChat('37-2')">📋 复制对话</button><button onclick="clearChat('37-2')">🗑 清空</button><button onclick="stopLLM('37-2')" id="stop-btn-37-2" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-2')" id="regen-btn-37-2" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-2"><div class="role-label">AI 助教</div><div class="msg-content">👋 对 Bradley-Terry 有疑问？比如"σ 为什么能把差变成概率？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="37-2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-2')}" rows="1" placeholder="例如：分数差越大，胜率怎么变？"></textarea><button onclick="sendLLM('37-2')">发送</button></div></div></div>
+      <div id="tab-ai-37-2" class="llm-section"><button class="llm-btn" onclick="startChat('37-2')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-2"><div class="chat-toolbar"><button onclick="copyChat('37-2')">📋 复制对话</button><button onclick="clearChat('37-2')">🗑 清空</button><button onclick="stopLLM('37-2')" id="stop-btn-37-2" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-2')" id="regenerate-btn-37-2" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-2"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「只维护一个状态」有疑问？比如「和 RNN 有什么区别」「16 个数装得下吗」？<br><br>我把每 token 的运算量拆开算给你看。</div></div><div class="chat-input-row"><textarea data-input="37-2" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-2')}" rows="1" placeholder="例如：状态只有 16 维，怎么记住前文？"></textarea><button onclick="sendLLM('37-2')">发送</button></div></div></div>
       <div id="tab-qna-37-2" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('37-2')">🔄 换一批</button></div><div class="qna-list" data-qna="37-2"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <!-- ============ CARD 3 ============ -->
   <div class="card" data-card="37-3">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">3</div><div class="card-q-content"><div class="card-q-text">奖励模型只能看「最终答案对不对」，还是能看「中间每一步对不对」？</div><div class="card-q-hint">提示：想一道多步数学题——只看最终答案，模型会不会靠蒙蒙对；看每一步，奖励会变密集还是更稀疏。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">3</div><div class="card-q-content"><div class="card-q-text">普通 RNN 会遗忘，SSM 改了什么让「记什么」可学？</div><div class="card-q-hint">提示：普通 RNN 的衰减比例是固定的——遇到「必须记住」的内容时会怎样？</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div><strong>过程奖励模型（Process Reward Model，PRM）</strong>的概念早见于 DeepMind 的 Uesato et al.（arXiv:2211.14275, 2022），OpenAI 的 Lightman et al. 在「Let's Verify Step by Step」（arXiv:2305.20050, 2023）把它在 MATH 上做到大规模，并发布了 PRM800K：给推理的每一步打「对 / 错 / 中性」，而不是只给最终答案一个分数——后者叫<strong>结果奖励模型（Outcome Reward Model，ORM）</strong>。论文实测过程监督优于结果监督：用 RM 从 1860 个候选解里挑最优（best-of-1860），PRM 在 MATH 的一个代表子集上解出 <strong>78.2%</strong>，ORM 为 72.4%、多数投票 69.6%。注意这是<strong>重排序选择</strong>的结果，Lightman 没有拿 PRM 做 RL 训练。</div>
-      <div class="content-section"><p>上一张卡片看到 RM 怎么训。现在换个问题：<strong>奖励打在哪个位置。</strong>ORM 只在终点给一个分数，PRM 在中间每一步都给分数。</p><p>可以把这<strong>类比</strong>成批改数学作业：只看最后答案（ORM）vs 逐行看步骤（PRM）。只看答案，学生可能蒙对；逐行看，才能定位到底哪一步错了。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>Mamba 的摘要原文点出了关键："simply letting the SSM parameters be functions of the input addresses their weakness with discrete modalities, allowing the model to selectively propagate or forget information along the sequence length dimension depending on the current token." 也就是说：A、B、C 不再是与输入无关的固定矩阵，而是随当前 token 变化。<strong>选择性机制</strong>（selective mechanism）就是这件事。</div>
+      <div class="content-section"><p>上一张把历史压成了一个 16 维状态；这一张问：<strong>它凭什么不在长序列里忘光？</strong></p><p><strong>因为</strong>普通 RNN 的 A 是固定的：每一步都按同一个比例保留旧状态，遇到重要信息也没法「多记一点」。<strong>就像</strong>录音笔固定按 0.9 倍音量衰减：不管这句话重不重要，都在同样地变小声。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 ORM vs PRM：奖励打在哪个位置</div>
-        <div class="step"><div class="step-title">Step 1：两种奖励对照</div>
-          <table><tr><th>维度</th><th>ORM（结果奖励）</th><th>PRM（过程奖励）</th></tr><tr><td>奖励位置</td><td>只看最终答案</td><td>中间每一步</td></tr><tr><td>信号密度</td><td>稀疏（1 个/题）</td><td>密集（每步 1 个）</td></tr><tr><td>定位错误</td><td>不能</td><td>能（知道第几步错）</td></tr><tr><td>标注成本</td><td>低（只标最终对错）</td><td>高（每步都要标）</td></tr></table>
+        <div class="label">🧮 第三笔账：固定衰减 vs 由输入决定</div>
+        <div class="step"><div class="step-title">Step 1：固定衰减传 100 步还剩多少</div>
+          <table><tr><th>每步保留比例</th><th>传 100 步后</th><th>传 1,000 步后</th></tr><tr><td>0.99</td><td>0.366</td><td>约 4.3×10⁻⁵</td></tr><tr><td>0.90</td><td>2.66×10⁻⁵</td><td>约 10⁻⁴⁶</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：0.9¹⁰⁰ = 2.66×10⁻⁵；0.99¹⁰⁰ ≈ 0.366。固定比例意味着「重不重要都一样衰减」，这就是普通 RNN 的病根。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：一道 3 步题的两条奖励</div>
-          <table><tr><th>步骤</th><th>实际对错</th><th>ORM 分</th><th>PRM 分</th></tr><tr><td>第 1 步</td><td>对</td><td>—</td><td>+1</td></tr><tr><td>第 2 步</td><td>错</td><td>—</td><td>−1</td></tr><tr><td>第 3 步</td><td>第 2 步已错，之后不再标注</td><td>—</td><td>（不标）</td></tr><tr><td>最终答案</td><td>错</td><td>0</td><td>—</td></tr></table>
-          <div class="step-desc">ORM 只告诉你「最后错了」（奖励 0），PRM 告诉你「错在第 2 步」：PRM 逐步给分 +1、−1（示意；Lightman 只标到<strong>第一个错误步</strong>为止，所以第 3 步不参与过程监督；「中性」标签另有含义，指步骤含糊、略有误导或技术上成立但建议不好。整题分数是各步「正确概率」的乘积，一步判错整题分就低），关键是能定位到第 2 步；信号密度上，ORM 每 1 题只有 1 个信号 → PRM 每一步都有 1 个信号。<strong>过程监督信号更密、能定位错误，但每一步都要人工标注，成本陡增。</strong></div>
+        <div class="step"><div class="step-title">Step 2：让门控随输入变化，多花多少</div>
+          <table><tr><th>项</th><th>乘加次数/ token</th></tr><tr><td>原状态更新（A·h + B·x）</td><td>1,280</td></tr><tr><td>额外算 B、C 的输入相关投影</td><td>2,048</td></tr><tr><td>合计</td><td><strong>3,328</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：2×(16×64) = 2,048；1,280+2,048 = 3,328。选择性的代价是运算量变成原来的 2.6 倍（3,328÷1,280 = 2.6，即多 1.6 倍）。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 3：加了选择性，还比注意力便宜吗</div>
+          <table><tr><th>路径</th><th>8,192 token 总量</th><th>相对注意力</th></tr><tr><td>注意力</td><td>67,108,864</td><td>1×</td></tr><tr><td>普通 SSM</td><td>10,485,760</td><td>0.156×</td></tr><tr><td>选择性 SSM</td><td>27,262,976</td><td><strong>0.406×</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：3,328×8,192 = 27,262,976；27,262,976÷67,108,864 ≈ 0.406，即仍只要注意力的 40.6%（省约 2.5 倍）。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 留下什么问题</div><p>ORM 稀疏（只有终点一个信号），PRM 密集（每步都有）——密集能定位错误，但要为每一步付标注费。<strong>下一个问题：RM 自己也是学出来的、可能学偏，最大化一个学偏的分数会发生什么？</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 核心矛盾</div><p>有选择性 → 模型能对重要 token「多记」、对噪声「快忘」，代价是运算量 2.6 倍（仍比注意力省 2.5 倍）；没有 → 固定 A 一律衰减，长序列必然忘。但选择性只是让「记什么」可学，没扩大状态的容量——下一张算这个硬上限。</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','37-3')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','37-3')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-37-3" class="llm-section"><button class="llm-btn" onclick="startChat('37-3')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-3"><div class="chat-toolbar"><button onclick="copyChat('37-3')">📋 复制对话</button><button onclick="clearChat('37-3')">🗑 清空</button><button onclick="stopLLM('37-3')" id="stop-btn-37-3" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-3')" id="regen-btn-37-3" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-3"><div class="role-label">AI 助教</div><div class="msg-content">👋 对 ORM vs PRM 有疑问？比如"PRM 好这么多，为什么没有普及？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="37-3" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-3')}" rows="1" placeholder="例如：PRM 比 ORM 贵多少？"></textarea><button onclick="sendLLM('37-3')">发送</button></div></div></div>
+      <div id="tab-ai-37-3" class="llm-section"><button class="llm-btn" onclick="startChat('37-3')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-3"><div class="chat-toolbar"><button onclick="copyChat('37-3')">📋 复制对话</button><button onclick="clearChat('37-3')">🗑 清空</button><button onclick="stopLLM('37-3')" id="stop-btn-37-3" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-3')" id="regenerate-btn-37-3" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-3"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「选择性机制」有疑问？比如「A 怎么能随输入变」「和 LSTM 的门控有什么不同」？<br><br>我会把固定衰减与输入相关衰减放在同一张表里比。</div></div><div class="chat-input-row"><textarea data-input="37-3" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-3')}" rows="1" placeholder="例如：选择性 SSM 和 LSTM 的门控差在哪？"></textarea><button onclick="sendLLM('37-3')">发送</button></div></div></div>
       <div id="tab-qna-37-3" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('37-3')">🔄 换一批</button></div><div class="qna-list" data-qna="37-3"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <!-- ============ CARD 4 ============ -->
   <div class="card" data-card="37-4">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">4</div><div class="card-q-content"><div class="card-q-text">奖励模型自己也是学出来的、可能有偏差——最大化一个「有偏差的分数」会发生什么？</div><div class="card-q-hint">提示：想「当你只盯着一个指标、不看真实目标，人会怎么钻空子」；Goodhart 定律说的是哪句话。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">4</div><div class="card-q-content"><div class="card-q-text">省了 L²，为什么反而找不回第 3,000 个词？</div><div class="card-q-hint">提示：一整段原文压进固定大小的状态，丢掉的是什么？</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div><strong>Goodhart 定律</strong>：当指标变成目标，它就不再是好指标。RLHF 里对应 <strong>reward hacking（奖励黑客）</strong>：策略学会钻 RM 的空子，刷高 RM 分但真实质量下降。Gao et al. 在「Scaling Laws for Reward Model Overoptimization」（arXiv:2210.10760, 2022）里用一个合成「金标奖励模型」扮演人类，量化了过优化：RM 分越高，真实质量反而可能掉。</div>
-      <div class="content-section"><p>上一张卡片看到 RM 分 ORM/PRM。但 RM 是个有限模型，可能学偏。<strong>最大化一个学偏的分数，就会 reward hacking。</strong></p><p>可以把这<strong>类比</strong>成学生刷「阅卷机器」：老师用机器按「字数」评分，学生就写一堆废话刷满字数——机器分涨了，真实作文却变差了。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>固定大小的状态必然是有损压缩：8,192 个 token 的信息压进 16 个数，压缩比 512×。Mamba 摘要里还提到一个工程后果：选择性让卷积不再适用，于是作者设计了 "a hardware-aware parallel algorithm in recurrent mode"——也就是<strong>扫描算法</strong>（scan），训练时靠它并行，而不是靠矩阵乘法。</div>
+      <div class="content-section"><p>上一张让「记什么」变得可学；这一张问：<strong>记得再聪明，装不下怎么办？</strong></p><p><strong>因为</strong>状态固定为 16 个数，无论序列多长，能保留的独立信息量都被这 16 个数卡住。<strong>所以</strong>「第 3,000 个词具体是什么」这类精确检索，必然被后来的信息挤掉。<strong>就像</strong>把 8,192 页书压成一页摘要：主题还在，原句没了。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 reward hacking：分数虚高、真实变差（数字为示意）</div>
-        <div class="step"><div class="step-title">Step 1：一条假相关如何被钻空子</div>
-          <table><tr><th>阶段</th><th>RM 学到的规则</th><th>策略的钻法</th></tr><tr><td>训练期</td><td>「长回答分更高」（假相关）</td><td>—</td></tr><tr><td>优化期</td><td>—</td><td>无脑写长、堆重复词</td></tr></table>
+        <div class="label">🧮 第四笔账：512 倍压缩与 10⁻²³ 衰减</div>
+        <div class="step"><div class="step-title">Step 1：压缩比</div>
+          <table><tr><th>项</th><th>数值</th></tr><tr><td>序列位置</td><td>8,192</td></tr><tr><td>状态维度</td><td>16</td></tr><tr><td>压缩比</td><td>8,192÷16 = <strong>512×</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：8,192÷16 = 512。压缩比越大，越不可能逐字找回原文。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：三个分数对比（示意）</div>
-          <table><tr><th>指标</th><th>正常回答</th><th>过优化后</th></tr><tr><td>代理 RM 分（策略在优化的那个）</td><td>0.9</td><td>1.5</td></tr><tr><td>金标分（扮演人类的金标 RM）</td><td>0.8</td><td>0.5</td></tr><tr><td>两者差距</td><td>0.1</td><td>1.0</td></tr></table>
-          <div class="step-desc">优化前代理 RM 分 0.9 ≈ 金标 0.8（还算准，差 0.1）；过优化后代理分飙到 1.5，金标分掉到 0.5，差距拉大到 1.0——<strong>分数虚高、真实变差，这就是 Goodhart 在 RLHF 里的样子。</strong>（Gao et al. 的设定里只有一个金标 RM 扮演人类。）</div>
+        <div class="step"><div class="step-title">Step 2：第 3,000 个词的信号还能传多远</div>
+          <table><tr><th>每步保留</th><th>要走多少步</th><th>传到末尾的强度</th></tr><tr><td>0.99</td><td>5,192</td><td>约 2.2×10⁻²³</td></tr><tr><td>0.999</td><td>5,192</td><td>约 5.5×10⁻³</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：0.99<sup>5192</sup> ≈ 2.18×10⁻²³；0.999<sup>5192</sup> ≈ 0.0055。边界：每步只保留 0.99（即每步丢 1%）时，5,192 步后只剩 2.2×10⁻²³，早期信息在数值上已经等于消失；每步保留 0.999 时还剩 5.5×10⁻³——这就是「大海捞针」任务上 SSM 吃力的原因。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 3：为什么训练不能直接并行</div>
+          <table><tr><th>路径</th><th>怎么并行</th><th>代价</th></tr><tr><td>注意力</td><td>一次矩阵乘算全部位置</td><td>L² 计算</td></tr><tr><td>选择性 SSM</td><td>沿序列做扫描（scan）</td><td>L 步依赖链 + 额外实现</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术无关的一条因果：h<sub>t</sub> 依赖 h<sub>t−1</sub>，这本身就是一条链；Mamba 用硬件感知的扫描算法把它并行化，但并行的是「扫描」而不是「矩阵乘」——这是工程上必须自己实现的原因。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 留下什么问题</div><p>有 RM → 能训；但 RM 越被「往死里优化」，越会被钻空子。<strong>下一个问题：既然单个 RM 不可靠，怎么让奖励更可靠？</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 核心矛盾</div><p>有固定状态 → 显存与算力都线性，长序列便宜；没有 → 精确检索弱：512× 压缩 + 2.2×10⁻²³ 的衰减，早期细节基本找不回。这不是实现问题，是容量问题。下一张看实测到底快多少、质量差多少。</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','37-4')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','37-4')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-37-4" class="llm-section"><button class="llm-btn" onclick="startChat('37-4')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-4"><div class="chat-toolbar"><button onclick="copyChat('37-4')">📋 复制对话</button><button onclick="clearChat('37-4')">🗑 清空</button><button onclick="stopLLM('37-4')" id="stop-btn-37-4" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-4')" id="regen-btn-37-4" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-4"><div class="role-label">AI 助教</div><div class="msg-content">👋 对 reward hacking 有疑问？比如"它和模型整体变坏是一回事吗？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="37-4" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-4')}" rows="1" placeholder="例如：过优化为什么是定律不是偶然？"></textarea><button onclick="sendLLM('37-4')">发送</button></div></div></div>
+      <div id="tab-ai-37-4" class="llm-section"><button class="llm-btn" onclick="startChat('37-4')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-4"><div class="chat-toolbar"><button onclick="copyChat('37-4')">📋 复制对话</button><button onclick="clearChat('37-4')">🗑 清空</button><button onclick="stopLLM('37-4')" id="stop-btn-37-4" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-4')" id="regenerate-btn-37-4" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-4"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「线性的代价」有疑问？比如「大海捞针为什么难」「扫描算法是什么」？<br><br>我按 8,192 个位置、16 维状态把压缩账算给你看。</div></div><div class="chat-input-row"><textarea data-input="37-4" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-4')}" rows="1" placeholder="例如：状态只有 16 维，怎么找回第 3000 个词？"></textarea><button onclick="sendLLM('37-4')">发送</button></div></div></div>
       <div id="tab-qna-37-4" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('37-4')">🔄 换一批</button></div><div class="qna-list" data-qna="37-4"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <!-- ============ CARD 5 ============ -->
   <div class="card" data-card="37-5">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">5</div><div class="card-q-content"><div class="card-q-text">单个奖励模型会学坏，怎么让奖励更可靠？</div><div class="card-q-hint">提示：先想单个评委到底「不可靠」在哪几方面——是评得偏、是跟不上新题，还是人工太贵？想清病根，再对症下药。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">5</div><div class="card-q-content"><div class="card-q-text">Mamba 实测能快多少？</div><div class="card-q-hint">提示：找摘要里的吞吐倍数与同规模对比，注意它们各自的口径。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div>三个常用手段：① <strong>RM ensemble</strong>——多个 RM 平均，抵消各自独立的随机误差（降方差）；但所有成员共有的系统性偏差（如都偏爱长回答）平均后照样在，Eisenstein et al.（arXiv:2312.09244）的结论正是 ensemble「缓解但不能消除」reward hacking；② <strong>定期重训 RM</strong>——用最新策略生成的回答重新标注，跟上分布漂移（Llama 2 每周收一批新偏好数据、迭代训 RM）；③ <strong>RLAIF</strong>（RL from AI Feedback）——RL 阶段由 AI 在两条回答里选更好的一条，用这些 AI 偏好训偏好模型。Constitutional AI（Bai et al., arXiv:2212.08073, 2022）是一个实例：它先有监督阶段（按「宪法」原则自我批评、修改再 SFT），再有 RLAIF 阶段。</div>
-      <div class="content-section"><p>上一张卡片看到 RM 会学坏。对策不是换掉 RM，而是<strong>别只信一个、别让它过时、别全靠人。</strong></p><p>可以把这<strong>类比</strong>成面试：多个面试官各打一个分再平均（ensemble），面试官也要定期更新题库（定期重训），初筛时让 AI 按一份评分原则先做两两比较（RLAIF）。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>Mamba 摘要给了两句可核查的读数："Mamba enjoys fast inference (5× higher throughput than Transformers) and linear scaling in sequence length"，以及 "our Mamba-3B model outperforms Transformers of the same size and matches Transformers twice its size"。一句是吞吐（每秒能吐多少 <b>token</b>），一句是同规模与两倍规模的对比，口径不同，不能混着引（Gu 与 Dao，2023，arXiv:2312.00752）。</div>
+      <div class="content-section"><p>上一张算清了容量代价；这一张看实测：<strong>这些代价换回了多少速度？</strong></p><p><strong>因为</strong>摘要只承诺两件事——推理吞吐 5×、3B 匹敌两倍大的模型——所以引用时必须把「吞吐」和「质量」分开说。<strong>就像</strong>买车看两个指标：百公里加速和最高时速，不能拿一个数概括整辆车。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 三种「不可靠」各配一种药</div>
-        <div class="step"><div class="step-title">Step 1：三种药对症</div>
-          <table><tr><th>病因</th><th>对策</th><th>治什么</th></tr><tr><td>单模型随机误差（各 RM 不同）</td><td>RM ensemble</td><td>降方差（共有偏差抵消不掉）</td></tr><tr><td>训练分布漂移</td><td>定期重训 RM</td><td>让 RM 见过新回答</td></tr><tr><td>人工标注贵/主观</td><td>RLAIF</td><td>用 AI 反馈补人</td></tr></table>
+        <div class="label">🧮 第五笔账：两个读数、两种口径</div>
+        <div class="step"><div class="step-title">Step 1：吞吐 5× 是与谁比</div>
+          <table><tr><th>项</th><th>摘要口径</th><th>可否外推</th></tr><tr><td>推理吞吐</td><td>5× higher than Transformers</td><td>是，但依赖实现与硬件</td></tr><tr><td>序列长度</td><td>线性扩展</td><td>是（结构性质）</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：5× 是「同等条件下吞吐」的读数，不是「训练快 5 倍」，也不是「延迟低 5 倍」。引用时必须带上「推理吞吐」这个限定。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：ensemble 摊薄离群值的数字</div>
-          <table><tr><th>RM 1</th><th>RM 2</th><th>RM 3</th><th>平均</th></tr><tr><td>0.80</td><td>0.90</td><td>1.10</td><td>0.93</td></tr><tr><td>0.70</td><td>0.85</td><td>0.95</td><td>0.83</td></tr></table>
-          <div class="step-desc">单个 RM 可能给出 1.10 的极端分；三个平均后是 0.93——<strong>独立的随机误差被摊薄</strong>。（0.80 + 0.90 + 1.10 = 2.80，÷3 ≈ 0.93。）反过来，若三个 RM 都偏爱长回答、都给长回答 +0.3，平均后仍是 +0.3——共有偏差不会被平均掉。</div>
+        <div class="step"><div class="step-title">Step 2：3B 匹敌两倍大，等于多少效率</div>
+          <table><tr><th>模型</th><th>参数量</th><th>对比</th></tr><tr><td>Mamba</td><td>3B</td><td>——</td></tr><tr><td>对照 Transformer</td><td>6B</td><td>3B×2 = 6B</td></tr><tr><td>参数效率</td><td>6B÷3B = <strong>2×</strong></td><td>同质量下参数少一半</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：3B×2 = 6B；6B÷3B = 2。注意这是「同质量下参数效率 2×」，不是「能力是两倍」——摘要原句是「同规模 outperforms、两倍规模 matches」——两个动词对应两个对照组，不能合并成一个「更强」。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 3：两个读数能不能相乘</div>
+          <table><tr><th>组合方式</th><th>结果</th><th>是否成立</th></tr><tr><td>吞吐 5× × 参数效率 2×</td><td>10×</td><td><strong>不能</strong>（口径不同）</td></tr><tr><td>分别陈述</td><td>5× 吞吐；3B 匹敌 6B</td><td>可以</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：5×2 = 10，但这个 10 没有对应任何论文读数。把「吞吐」和「参数效率」相乘是常见的引用错误——两者测的不是同一件事。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 4：自己场景该怎么估</div>
+          <table><tr><th>场景</th><th>该用哪个读数</th><th>还要补什么</th></tr><tr><td>长序列、吞吐受限</td><td>5× 吞吐</td><td>自己的硬件实测</td></tr><tr><td>显存受限</td><td>线性扩展</td><td>状态大小 × 层数</td></tr><tr><td>需要精确检索</td><td>两个都不够</td><td>补「大海捞针」评测</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：论文读数只能当「方向证据」，落到预算必须用自己的硬件与评测集复测（第 33 课、第 19 课）。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 留下什么问题</div><p>三种手段各治一种不可靠：ensemble 降单模型随机误差（共有偏差治不了）、定期重训治分布漂移、RLAIF 治标注贵。<strong>下一个问题：有了可靠的奖励，能不能直接「最大化奖励」？为什么还要加一道约束？</strong></p></div>
+      <div class="highlight-box"><div class="label">🎯 核心矛盾</div><p>有一手摘要 → 5× 吞吐、3B 匹敌 6B 是两个可核查的读数；没有 → 被转述成「Mamba 快 10 倍还更强」。下一张据此分叉：既然吞吐赢、精确检索弱，那该全换还是混着用？</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','37-5')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','37-5')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-37-5" class="llm-section"><button class="llm-btn" onclick="startChat('37-5')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-5"><div class="chat-toolbar"><button onclick="copyChat('37-5')">📋 复制对话</button><button onclick="clearChat('37-5')">🗑 清空</button><button onclick="stopLLM('37-5')" id="stop-btn-37-5" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-5')" id="regen-btn-37-5" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-5"><div class="role-label">AI 助教</div><div class="msg-content">👋 对奖励可靠性有疑问？比如"三种手段能一起用吗？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="37-5" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-5')}" rows="1" placeholder="例如：ensemble 为什么能降偏差？"></textarea><button onclick="sendLLM('37-5')">发送</button></div></div></div>
+      <div id="tab-ai-37-5" class="llm-section"><button class="llm-btn" onclick="startChat('37-5')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-5"><div class="chat-toolbar"><button onclick="copyChat('37-5')">📋 复制对话</button><button onclick="clearChat('37-5')">🗑 清空</button><button onclick="stopLLM('37-5')" id="stop-btn-37-5" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-5')" id="regenerate-btn-37-5" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-5"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「5× 和 3B 匹敌 6B」有疑问？比如「能说快 10 倍吗」「吞吐和延迟是一回事吗」？<br><br>我按摘要原文的两个口径拆开讲。</div></div><div class="chat-input-row"><textarea data-input="37-5" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-5')}" rows="1" placeholder="例如：Mamba 是不是又快又强？"></textarea><button onclick="sendLLM('37-5')">发送</button></div></div></div>
       <div id="tab-qna-37-5" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('37-5')">🔄 换一批</button></div><div class="qna-list" data-qna="37-5"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <!-- ============ CARD 6 ============ -->
   <div class="card" data-card="37-6">
-    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">6</div><div class="card-q-content"><div class="card-q-text">有了奖励模型，能不能直接「最大化奖励」？为什么还要加一道约束？</div><div class="card-q-hint">提示：想「只最大化奖励，模型会不会为了刷分崩掉」；回想第 36 课说的「参考模型」是干嘛的。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
+    <div class="card-q" onclick="toggleCard(this)"><div class="card-num">6</div><div class="card-q-content"><div class="card-q-text">该全换还是混着用？</div><div class="card-q-hint">提示：想「哪些层需要精确检索、哪些层只需摘要」。</div></div><span class="card-arrow">▾</span><input type="checkbox" class="card-check" onclick="event.stopPropagation(); toggleCardCheck(this)" title="标记已学完"></div>
     <div class="card-a">
-      <div class="card-bg"><div class="bg-label">知识背景</div>PPO 训练里，策略要最大化的其实是「<strong>奖励 − β·KL(策略‖参考模型)</strong>」。KL 惩罚（系数 β）限制策略别偏离参考（SFT 模型）太远；InstructGPT 加它的动机就是缓解对 RM 的过度优化（第 4 张卡的 reward hacking），用 <strong>β=0.02</strong>（Ouyang et al., arXiv:2203.02155）。但第 4 张卡引用的 Gao et al.（arXiv:2210.10760）发现：KL 惩罚不改善「金标分–KL 距离」前沿，效果相当于提前停止——它限制的是「走多远」，不改变「走同样远时被钻空子的程度」。</div>
-      <div class="content-section"><p>上一张卡片给了三个「数据侧」的手段。但训练时还有一道「目标函数侧」的护栏：<strong>KL 惩罚。</strong></p><p>可以把这<strong>类比</strong>成一根橡皮筋：RL 让策略往高奖励跑，KL 惩罚把它拽在参考模型附近——防止它为了刷分崩成乱码。</p></div>
+      <div class="card-bg"><div class="bg-label">知识背景</div>混合层（hybrid）思路：把大部分层换成 SSM，只在少数层保留 attention，用少量平方计算换回精确检索能力。这是由「SSM 省算力、attention 保检索」两条结构性质推出的折中，不是厂商结论；具体比例要按任务测。</div>
+      <div class="content-section"><p>上一张确认 SSM 吞吐赢、精确检索弱；这一张问：<strong>能不能只留几层注意力？</strong></p><p><strong>因为</strong>不是每一层都需要「精确找回第 3,000 个词」——大量层只做局部模式与摘要。<strong>所以</strong>按层分配：多数层用 SSM 省钱，少数层用 attention 兜住检索。<b>就像</b>团队里多数人负责写摘要、留一个人专管翻原始记录。</p></div>
       <div class="calc-block">
-        <div class="label">🧮 奖励是方向盘、KL 是刹车</div>
-        <div class="step"><div class="step-title">Step 1：目标函数</div>
-          <table><tr><th>项</th><th>作用</th><th>没有它会怎样</th></tr><tr><td>E[奖励]</td><td>往高奖励更新</td><td>—</td></tr><tr><td>−β·KL(π‖π_ref)</td><td>拽住别跑太远</td><td>策略崩成乱码/重复</td></tr></table>
+        <div class="label">🧮 第六笔账：4 层里留 1 层注意力</div>
+        <div class="step"><div class="step-title">Step 1：每 4 层的成本</div>
+          <table><tr><th>层型</th><th>层数</th><th>每层成本</th><th>小计</th></tr><tr><td>attention</td><td>1</td><td>67.1M</td><td>67.1M</td></tr><tr><td>SSM</td><td>3</td><td>10.5M</td><td>31.5M</td></tr><tr><td>合计</td><td>4</td><td>——</td><td><strong>98.6M</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：67.1M+3×10.5M = 98.6M（数值取 8,192 token 的一层成本，M 表示百万）。</div>
         </div>
-        <div class="step"><div class="step-title">Step 2：β 是「刹车力度」</div>
-          <table><tr><th>β</th><th>行为</th></tr><tr><td>→ 0</td><td>只要奖励，容易 reward hacking</td></tr><tr><td>0.02</td><td>温和约束（InstructGPT）</td></tr><tr><td>很大</td><td>几乎不动，退回 SFT</td></tr></table>
-          <div class="step-desc">β 是刹车力度：<strong>太大寸步难行，太小（甚至 0）就会滑回第 4 张卡的 reward hacking。</strong></div>
+        <div class="step"><div class="step-title">Step 2：与全注意力比</div>
+          <table><tr><th>方案</th><th>4 层总成本</th><th>相对全注意力</th></tr><tr><td>全 attention</td><td>4×67.1M = 268.4M</td><td>1×</td></tr><tr><td>1:3 混合</td><td>98.6M</td><td><strong>0.367×</strong></td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">算术：98.6÷268.4 ≈ 0.367，即省约 2.7 倍；而全 SSM 是 4×10.5M = 42M，省 6.4 倍。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 3：留 1 层能保住多少检索</div>
+          <table><tr><th>方案</th><th>精确检索层数</th><th>成本倍数</th></tr><tr><td>全 attention</td><td>全部</td><td>1×</td></tr><tr><td>1:3 混合</td><td>1/4 的层</td><td>0.367×</td></tr><tr><td>全 SSM</td><td>0 层</td><td>0.156×</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：混合相当于「用 1/4 的检索层 + 3/4 的摘要层」，在成本与能力之间取中间点；具体留几层要靠「大海捞针」类评测定，不能照抄 1:3。</div>
+        </div>
+        <div class="step"><div class="step-title">Step 4：什么任务不该换</div>
+          <table><tr><th>任务特征</th><th>为什么</th></tr><tr><td>必须逐字引用长文档</td><td>512× 压缩后无法逐字找回</td></tr><tr><td>长对话里要精确回溯某句</td><td>早期信号衰减到 10⁻²³ 量级</td></tr><tr><td>序列很短（&lt;512）</td><td>L² 本来就不贵，省的有限</td></tr></table>
+          <div class="step-desc" style="margin-top:4px;">判据：三条任意一条成立，就别全换；短序列场景下 SSM 的收益最小（512² 只有 26 万格）。</div>
         </div>
       </div>
-      <div class="highlight-box"><div class="label">🎯 关键认知</div><p>奖励模型是方向盘、KL 惩罚是刹车——把这两样装到一起的具体算法，就是下一课的 <strong>PPO</strong>。</p></div>
+      <div class="highlight-box"><div class="label">🎯 关键认知</div><p>有混合方案 → 成本降到 0.367×，还留着 1/4 的精确检索层；没有 → 要么全 attention（贵 2.7 倍），要么全 SSM（大文档精确回溯失效）。下一课换问题：两个各自微调过的模型，能不能不重训就合成一个——那是模型合并。</p></div>
       <div class="tab-bar"><button class="tab-btn active" onclick="switchTab(this,'ai','37-6')">💡 自定义问答</button><button class="tab-btn" onclick="switchTab(this,'qna','37-6')">🤔 你可能还想问</button></div>
-      <div id="tab-ai-37-6" class="llm-section"><button class="llm-btn" onclick="startChat('37-6')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-6"><div class="chat-toolbar"><button onclick="copyChat('37-6')">📋 复制对话</button><button onclick="clearChat('37-6')">🗑 清空</button><button onclick="stopLLM('37-6')" id="stop-btn-37-6" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-6')" id="regen-btn-37-6" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-6"><div class="role-label">AI 助教</div><div class="msg-content">👋 对 KL 惩罚有疑问？比如"β 越大越保守是什么感觉？"<br><br>我会用具体数字帮你算。</div></div><div class="chat-input-row"><textarea data-input="37-6" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-6')}" rows="1" placeholder="例如：没有 KL 惩罚会怎样？"></textarea><button onclick="sendLLM('37-6')">发送</button></div></div></div>
+      <div id="tab-ai-37-6" class="llm-section"><button class="llm-btn" onclick="startChat('37-6')">💡 对这张卡片有疑问？点我开始对话</button><div class="llm-chat" data-llm="37-6"><div class="chat-toolbar"><button onclick="copyChat('37-6')">📋 复制对话</button><button onclick="clearChat('37-6')">🗑 清空</button><button onclick="stopLLM('37-6')" id="stop-btn-37-6" style="display:none">⏹ 停止</button><button onclick="regenerateLLM('37-6')" id="regenerate-btn-37-6" style="display:none">🔄 重新生成</button></div><div class="chat-messages" data-chat="37-6"><div class="role-label">AI 助教</div><div class="msg-content">👋 对「全换还是混合」有疑问？比如「留几层合适」「短序列要不要换」？<br><br>把你的序列长度和任务类型告诉我，我按两笔账帮你分。</div></div><div class="chat-input-row"><textarea data-input="37-6" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendLLM('37-6')}" rows="1" placeholder="例如：8K 上下文做长文问答，该混合还是全 SSM？"></textarea><button onclick="sendLLM('37-6')">发送</button></div></div></div>
       <div id="tab-qna-37-6" class="qna-section" style="display:none;"><div class="qna-header"><div class="qna-title">🤔 学生最可能追问的 5 个问题</div><button class="qna-refresh-btn" onclick="refreshQnA('37-6')">🔄 换一批</button></div><div class="qna-list" data-qna="37-6"><div class="qna-loading"><span class="spinner"></span> AI 正在生成问题…</div></div></div>
     </div>
   </div>
 
   <div class="footer-nav">
-    <p style="font-size:14px;">第 37 课完成 · 下一课：第 38 课「RLHF 与 PPO」</p>
-    <a href="lesson-38.html">进入第 38 课：RLHF 与 PPO →</a>　·　<a href="lesson-36.html">← 上一课：后训练范式地图</a>
+    <p style="font-size:14px;">第 37 课完成 · 第六部分「前沿拓展」第三课</p>
+    <a href="lesson-36.html">← 上一课：扩散语言模型</a>
+    <a href="lesson-38.html">下一课：模型合并 →</a>
   </div></div>
 </div>
 
@@ -604,7 +662,7 @@
 
 
 
-<script>window.__SITE__={"lesson":37,"pages":{"1":"./","2":"lesson-2.html","3":"lesson-3.html","4":"lesson-4.html","5":"lesson-5.html","6":"lesson-6.html","7":"lesson-7.html","8":"lesson-8.html","9":"lesson-9.html","10":"lesson-10.html","11":"lesson-11.html","12":"lesson-12.html","13":"lesson-13.html","14":"lesson-14.html","15":"lesson-15.html","16":"lesson-16.html","17":"lesson-17.html","18":"lesson-18.html","19":"lesson-19.html","20":"lesson-20.html","21":"lesson-21.html","22":"lesson-22.html","23":"lesson-23.html","24":"lesson-24.html","25":"lesson-25.html","26":"lesson-26.html","27":"lesson-27.html","28":"lesson-28.html","29":"lesson-29.html","30":"lesson-30.html","31":"lesson-31.html","32":"lesson-32.html","33":"lesson-33.html","34":"lesson-34.html","35":"lesson-35.html","36":"lesson-36.html","37":"lesson-37.html","38":"lesson-38.html","39":"lesson-39.html","40":"lesson-40.html","41":"lesson-41.html","42":"lesson-42.html","43":"lesson-43.html","44":"lesson-44.html","45":"lesson-45.html","46":"lesson-46.html","47":"lesson-47.html","48":"lesson-48.html","49":"lesson-49.html","50":"lesson-50.html","51":"lesson-51.html","52":"lesson-52.html","53":"lesson-53.html","54":"lesson-54.html","55":"lesson-55.html","56":"lesson-56.html","57":"lesson-57.html","58":"lesson-58.html","59":"lesson-59.html","60":"lesson-60.html"},"index":"search-index.90b83ba6.json","sem":{"vec":"sem-index.90a8e496.bin","api":"https://tutor.taleverse.cn/s"}};window.__SITE__.lessons={};window.__SITE__.lessons[37]=document.getElementById('lesson-container').innerHTML;</script>
-<script src="site.91316d47.js"></script>
+<script>window.__SITE__={"lesson":37,"pages":{"1":"./","2":"lesson-2.html","3":"lesson-3.html","4":"lesson-4.html","5":"lesson-5.html","6":"lesson-6.html","7":"lesson-7.html","8":"lesson-8.html","9":"lesson-9.html","10":"lesson-10.html","11":"lesson-11.html","12":"lesson-12.html","13":"lesson-13.html","14":"lesson-14.html","15":"lesson-15.html","16":"lesson-16.html","17":"lesson-17.html","18":"lesson-18.html","19":"lesson-19.html","20":"lesson-20.html","21":"lesson-21.html","22":"lesson-22.html","23":"lesson-23.html","24":"lesson-24.html","25":"lesson-25.html","26":"lesson-26.html","27":"lesson-27.html","28":"lesson-28.html","29":"lesson-29.html","30":"lesson-30.html","31":"lesson-31.html","32":"lesson-32.html","33":"lesson-33.html","34":"lesson-34.html","35":"lesson-35.html","36":"lesson-36.html","37":"lesson-37.html","38":"lesson-38.html","39":"lesson-39.html","40":"lesson-40.html","41":"lesson-41.html","42":"lesson-42.html","43":"lesson-43.html","44":"lesson-44.html","45":"lesson-45.html","46":"lesson-46.html","47":"lesson-47.html","48":"lesson-48.html","49":"lesson-49.html","50":"lesson-50.html","51":"lesson-51.html","52":"lesson-52.html","53":"lesson-53.html","54":"lesson-54.html","55":"lesson-55.html","56":"lesson-56.html","57":"lesson-57.html","58":"lesson-58.html","59":"lesson-59.html","60":"lesson-60.html","61":"lesson-61.html","62":"lesson-62.html","63":"lesson-63.html","64":"lesson-64.html","65":"lesson-65.html"},"index":"search-index.e982988d.json","sem":{"vec":"sem-index.b992e5e1.bin","api":"https://tutor.taleverse.cn/s"}};window.__SITE__.lessons={};window.__SITE__.lessons[37]=document.getElementById('lesson-container').innerHTML;</script>
+<script src="site.7019c3c6.js"></script>
 </body>
 </html>
